@@ -1,0 +1,34 @@
+Keyboard
+========
+
+- mod-shift-return: launch terminal (urxvt)
+- mod-c: close the focused window
+- mod-j: move focus to the next window
+- mod-k: move focus to the previous window
+- mod-tab: move focus to the previous focused window
+- mod-shift-j: swap the focused window with the next window
+- mod-shift-k: swap the focused window with the previous window
+- mod-space: rotate through the available layout algorithms
+- mod-t: toggle window into free/tiling mode
+- mod-z: toggle layout into mirror/normal mode
+- mod-x: toggle layout into reflectX/normal mode
+- mod-y: toggle layout into reflectY/normal mode
+- mod-f: toggle layout into full/normal mode
+- mod-comma: increment the number of windows in the master area
+- mod-period: deincrement the number of windows in the master area
+- mod-l: expand the master area
+- mod-h: shrink the master area
+- mod-[0..9]: switch to workspace N
+- mod-shift-[0..9]: move client to workspace N
+- mod-shift-q: quit neurowm
+
+
+Mouse
+=====
+
+- button1: focus client under pointer position
+- mod-button1: set the window to free mode and move by dragging
+- mod-button2: toggle window into free/tiling mode
+- mod-button3: set the window to free mode and resize by dragging
+- mod-shift-button1: move by dragging the focused window (only float layout)
+- mod-shift-button3: resize by dragging the focused window (only float layout)
