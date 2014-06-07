@@ -60,7 +60,7 @@ It is very easy to create a workspace, you just need to define a **static const 
 
 Now you have declared your 3 workspaces, you can declare the array of pointers to them so you can load it in your WMConfig struct. Note that the array must be **NULL** terminated so that the window manager can know the length of it.
 
-	static const Workspace *workspaceSet[] = { ws0, ws1, ws2, NULL };
+	static const Workspace *myWorkspaceSet[] = { ws0, ws1, ws2, NULL };
 
 
 ruleSet
