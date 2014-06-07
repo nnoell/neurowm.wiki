@@ -20,11 +20,11 @@ TODO
 Structure
 =========
 
-neurown's structure is quite different from any tiling window manager's. There are 3 main structs where the data is stored: Stack, Node and Client; each one of the corresponds, respectively, to a component of the window manager: Workspace, Region and Window.
+neurown's structure is quite different from any tiling window manager's. There are 3 main structs where the data is stored: **Stack**, **Node** and **Client**; each one of them corresponds, respectively, to a component of the window manager: Workspace, Region and Window.
 
-The reason why I decided to keep the Region and the Window separately is because we will not need to arrange the whole layout when we are swapping windows, we will just need to change the references of 2 nodes.
+The reason why I decided to keep the **Region** and the **Window** separately is because we will not need to arrange the whole layout when we are swapping windows, we will just need to change the references of 2 nodes.
 
-Finally, there is also a struct that keeps all stacks together (called StackSet), and it corresponds to the set of workspaces the window manager has.
+Finally, there is also a struct that keeps all stacks together (called **StackSet**), and it corresponds to the set of workspaces the window manager has.
 
 Here is an ascii representation of a Stack with N clients:
 
