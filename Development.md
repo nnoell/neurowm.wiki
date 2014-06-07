@@ -1,7 +1,5 @@
-Author notes
-============
-
 This is my very first personal and open source project and my fery first step into Xlib so there might be bugs. It us currently under heavy development so many things might change a lot. If you are very interested to contribute to the project, do not hesitate to contact me.
+
 
 TODO
 ====
