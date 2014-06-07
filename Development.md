@@ -4,6 +4,8 @@ This is my very first personal and **open source project** and my fery first ste
 TODO
 ====
 
+In order to release **version 1** of neurowm, all thoses things must be done:
+
 - Do not change focus when swaping/adding clients, even if focusfollowmouse is true
 - Recompile and launch on the fly
 - Add man page
