@@ -52,6 +52,16 @@ Here is a description of every Workspace field:
 - **layouts**: set of layouts the workspace will have (see layouts)
 - **togLayouts**: set of toggled layouts the workspace will have (see layouts)
 
+It is very easy to create a workspace, you just need to define a **static const Workspace struct** in your neurowm.c file. Here is an example of 3 workspaces called "Terminal", "Network" and "Development" with 16 pixel gaps at the top, bottom and both top and bottom positions, respectively.
+
+	static const Workspace ws0[] = { { "Terminal",    {16,0,0,0},   defLayoutSet, defTogLayoutSet } };
+	static const Workspace ws1[] = { { "Network",     {0,16,0,0},   defLayoutSet, defTogLayoutSet } };
+	static const Workspace ws2[] = { { "Development", {16,16,0,0},  defLayoutSet, defTogLayoutSet } };
+
+Now you have declared your 3 workspaces, you can declare the array of pointers to them so you can load it in your WMConfig struct. Note that the array must be **NULL** terminated so that the window manager can know the length of it.
+
+	static const Workspace *workspaceSet[] = { ws0, ws1, ws2, NULL };
+
 
 ruleSet
 -------
