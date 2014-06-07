@@ -1,3 +1,6 @@
+The default keyboard bindings can be changed in neurowm (see Configuration). Here are listed the defaults key and button shortcuts if you use the simplest neurowm.c configuration.
+
+
 Keyboard
 ========
 
