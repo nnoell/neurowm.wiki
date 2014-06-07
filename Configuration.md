@@ -15,8 +15,8 @@ Now, in order to load this default configuration, you need to compile it with ne
 Once compiled, just restart neurowm and you will see the your changes applied.
 
 
-Coding your own configuration
-=============================
+Coding your own WMConfig
+========================
 
 You can also write your own **WMConfig** struct and load it with **neurowm** function. WMConfig struct has 6 struct fields: **worskspaceSet**, **ruleSet**, **panelSet**, **keys**, **buttons** and **startupHook**. Each one of them is an array of pointers to a specific structure (declared in **Util.h**) and corresponds to a sub-configuration of neurowm. Here is the declaration of **WMConfig** struct:
 
