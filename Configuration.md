@@ -5,7 +5,7 @@ A neurowm configuration is just a big struct of type **WMConfig**. This struct m
 	#include <neurowm/Neurowm.h>
 
 	int main() {
-		return neurowm( &defaultWMConfig );
+		return neurowm( &defWMConfig );
 	}
 
 Now, in order to load this default configuration, you need to compile it with neurowm binary:
