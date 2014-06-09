@@ -30,7 +30,7 @@ You can also write your own **WMConfig** struct and load it with **neurowm** fun
 		const WMFunc **startupHook;
 	};
 
-There is a complete custom neurowm.c file in the **conf** folder you might have a look at, it is self-explanatory and easy to understand. Even so, here is a description for every field:
+There is a complete custom **neurowm.c** file in the **conf** folder you might have a look at, it is self-explanatory and easy to understand. Even so, here is a description for every field:
 
 
 workspaceSet
@@ -52,16 +52,37 @@ Here is a description of every Workspace field:
 - **layouts**: set of layouts the workspace will have (see layouts)
 - **togLayouts**: set of toggled layouts the workspace will have (see layouts)
 
-It is very easy to create a workspace, you just need to define a **static const Workspace struct** in your neurowm.c file. Here is an example of 3 workspaces called "Terminal", "Network" and "Development" with 16 pixel gaps at the top, bottom and both top and bottom positions, respectively.
+It is very easy to create a workspace, you just need to define a **static const Workspace struct** in your neurowm.c file. Here is an example of 3 workspaces called "Terminal", "Network" and "Development" with 16 pixel gaps at the top, bottom and both top and bottom positions, respectively. To make it simple, we will use the default layout sets called **defLayoutSet** and **defTogLayoutSet** from **Config.h** header for **layouts** and **togLayouts** fields.
 
 	static const Workspace ws0[] = { { "Terminal",    {16,0,0,0},   defLayoutSet, defTogLayoutSet } };
 	static const Workspace ws1[] = { { "Network",     {0,16,0,0},   defLayoutSet, defTogLayoutSet } };
 	static const Workspace ws2[] = { { "Development", {16,16,0,0},  defLayoutSet, defTogLayoutSet } };
 
-Now you have declared your 3 workspaces, you can declare the array of pointers to them so you can load it in your WMConfig struct. Note that the array must be **NULL** terminated so that the window manager can know the length of it.
+Now you have declared your 3 workspaces, you can declare the array of pointers to them so you can load it into your WMConfig struct. Note that the array must be **NULL** terminated so that the window manager can know the length of it.
 
 	static const Workspace *myWorkspaceSet[] = { ws0, ws1, ws2, NULL };
 
+### layouts and togLayouts
+
+Those 2 fields are used to define which layouts and toggled layouts you want to have on a specific workspace. They both are also an **arrays of pointers**, but this time to a struct **called LayoutConf**. Therefore, the configuration follows the same pattern as workspaceSet field from WMConfig struct. **LayoutConf** struct looks like this:
+
+	typedef struct LayoutConf LayoutConf;
+	struct LayoutConf {
+		const char *name;
+		Arrange *( *const arrangeFunc )( Arrange * );
+		const unsigned int mod; //MirrMod | ReflXMod | ReflYMod
+		const char *normBorderColor;
+		const char *currBorderColor;
+		const char *prevBorderColor;
+		const char *freeBorderColor;
+		const int borderWidth;
+		const int borderGap;
+		const Bool followMouse;
+		const float region[ 4 ];
+		const ArrSettings as;
+	};
+
+TODO
 
 ruleSet
 -------
