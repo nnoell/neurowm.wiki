@@ -2,9 +2,9 @@ In order to configure neurowm, you must code a **neurowm.c** file in **C languag
 
 	neurowm --reload
 
-A neurowm configuration is just a big struct of type **WMConfig**. This struct must be passed as a parameter to a function called **neurowm** within **Neurowm.h** module. There is already an initialized **WMConfig** struct called **defaultWMConfig** in **Config.h** with the default neurowm configuration. Therefore, the simpliest **neurowm.c** you can write is the following:
+A neurowm configuration is just a big struct of type **WMConfig**. This struct must be passed as a parameter to a function called **neurowm** within **neurowm.h** module. There is already an initialized **WMConfig** struct called **defWMConfig** in **config.h** with the default neurowm configuration. Therefore, the simpliest **neurowm.c** you can write is the following:
 
-	#include <neurowm/Neurowm.h>
+	#include <neurowm/neurowm.h>
 
 	int main() {
 		return neurowm( &defWMConfig );
@@ -14,13 +14,15 @@ Now, in order to load this default configuration, you need to compile it with ne
 
 	neurowm --recompile
 
-Once compiled, just restart neurowm and you will see the your changes applied.
+Once compiled, just restart neurowm and you will see the your changes applied. You can also compile and reload the configuration file on the fly without restarting X by just pressing the default Mod+Q key binding or using the neurowm binary:
+
+	neurowm --reload
 
 
 Coding your own WMConfig
 ========================
 
-You can also write your own **WMConfig** struct and load it with **neurowm** function. WMConfig struct has 6 struct fields: **worskspaceSet**, **ruleSet**, **panelSet**, **keys**, **buttons** and **startupHook**. Each one of them is an array of pointers to a specific structure (declared in **General.h**) and corresponds to a sub-configuration of neurowm. Here is the declaration of **WMConfig** struct:
+You can also write your own **WMConfig** struct and load it with **neurowm** function. WMConfig struct has 6 struct fields: **worskspaceSet**, **ruleSet**, **panelSet**, **keys**, **buttons** and **startupHook**. Each one of them is an array of pointers to a specific structure (declared in **general.h**) and corresponds to a sub-configuration of neurowm. Here is the declaration of **WMConfig** struct:
 
 	typedef struct WMConfig WMConfig;
 	struct WMConfig {
@@ -38,7 +40,7 @@ There is a complete custom **neurowm.c** file in the **conf** folder you might h
 workspaceSet
 ------------
 
-This field holds the neurowm's workspace configuration. If you look at the **Workspace** type in **General.h** you will notice it is a 4 field struct:
+This field holds the neurowm's workspace configuration. If you look at the **Workspace** type in **general.h** you will notice it is a 4 field struct:
 
 	typedef struct Workspace Workspace;
 	struct Workspace {
@@ -54,7 +56,7 @@ Here is a description of every Workspace field:
 - **layouts**: set of layouts the workspace will have (see layouts)
 - **togLayouts**: set of toggled layouts the workspace will have (see layouts)
 
-It is very easy to create a workspace, you just need to define a **static const Workspace struct** in your neurowm.c file. Here is an example of 3 workspaces called "Terminal", "Network" and "Development" with 16 pixel gaps at the top, bottom and both top and bottom positions, respectively. To make it simple, we will use the default layout sets called **defLayoutSet** and **defTogLayoutSet** from **Config.h** header for **layouts** and **togLayouts** fields.
+It is very easy to create a workspace, you just need to define a **static const Workspace struct** in your neurowm.c file. Here is an example of 3 workspaces called "Terminal", "Network" and "Development" with 16 pixel gaps at the top, bottom and both top and bottom positions, respectively. To make it simple, we will use the default layout sets called **defLayoutSet** and **defTogLayoutSet** from **config.h** header for **layouts** and **togLayouts** fields.
 
 	static const Workspace ws0[] = { { "Terminal",    {16,0,0,0},   defLayoutSet, defTogLayoutSet } };
 	static const Workspace ws1[] = { { "Network",     {0,16,0,0},   defLayoutSet, defTogLayoutSet } };
