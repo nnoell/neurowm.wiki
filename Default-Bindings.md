@@ -24,6 +24,8 @@ Keyboard
 - mod-[0..9]: switch to workspace N
 - mod-shift-[0..9]: move client to workspace N
 - mod-shift-q: quit neurowm
+- mod-F2: launch app launcher (gmrun)
+- mod-q: reload neurowm
 
 
 Mouse
