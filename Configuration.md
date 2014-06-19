@@ -20,7 +20,7 @@ Once compiled, just restart neurowm and you will see the your changes applied.
 Coding your own WMConfig
 ========================
 
-You can also write your own **WMConfig** struct and load it with **neurowm** function. WMConfig struct has 6 struct fields: **worskspaceSet**, **ruleSet**, **panelSet**, **keys**, **buttons** and **startupHook**. Each one of them is an array of pointers to a specific structure (declared in **Util.h**) and corresponds to a sub-configuration of neurowm. Here is the declaration of **WMConfig** struct:
+You can also write your own **WMConfig** struct and load it with **neurowm** function. WMConfig struct has 6 struct fields: **worskspaceSet**, **ruleSet**, **panelSet**, **keys**, **buttons** and **startupHook**. Each one of them is an array of pointers to a specific structure (declared in **General.h**) and corresponds to a sub-configuration of neurowm. Here is the declaration of **WMConfig** struct:
 
 	typedef struct WMConfig WMConfig;
 	struct WMConfig {
@@ -38,7 +38,7 @@ There is a complete custom **neurowm.c** file in the **conf** folder you might h
 workspaceSet
 ------------
 
-This field holds the neurowm's workspace configuration. If you look at the **Workspace** type in **Util.h** you will notice it is a 4 field struct:
+This field holds the neurowm's workspace configuration. If you look at the **Workspace** type in **General.h** you will notice it is a 4 field struct:
 
 	typedef struct Workspace Workspace;
 	struct Workspace {
