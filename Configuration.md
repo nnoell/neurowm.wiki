@@ -1,4 +1,6 @@
-In order to configure neurowm, you must code a **neurowm.c** file in **C language** under **~/.neurowm** directory, then you must compile it and run it in order to see your changes applied.
+In order to configure neurowm, you must code a **neurowm.c** file in **C language** under **~/.neurowm** directory, then you must compile it and run it in order to see your changes applied. You can do that by restarting X and launching neurowm again, by just pressing the default Mod+q key binding, or using neurowm binary:
+
+	neurowm --reload
 
 A neurowm configuration is just a big struct of type **WMConfig**. This struct must be passed as a parameter to a function called **neurowm** within **Neurowm.h** module. There is already an initialized **WMConfig** struct called **defaultWMConfig** in **Config.h** with the default neurowm configuration. Therefore, the simpliest **neurowm.c** you can write is the following:
 
