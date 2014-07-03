@@ -6,7 +6,6 @@ TODO
 
 In order to release **version 1** of neurowm, all thoses things must be done:
 
-- Do not change focus when swaping/adding clients, even if focusfollowmouse is true
 - Add man page
 - Add xinerama support
 - Add xdotools support
