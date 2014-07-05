@@ -12,6 +12,7 @@ Keyboard
 - mod-shift-j: swap the focused window with the next window
 - mod-shift-k: swap the focused window with the previous window
 - mod-space: rotate through the available layout algorithms
+- mod-shift-space: reset the layouts on the current workspace to default
 - mod-t: toggle window into free/tiling mode
 - mod-z: toggle layout into mirror/normal mode
 - mod-x: toggle layout into reflectX/normal mode
