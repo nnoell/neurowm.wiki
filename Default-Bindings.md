@@ -23,6 +23,7 @@ Keyboard
 - mod-l: expand the master area
 - mod-h: shrink the master area
 - mod-[0..9]: switch to workspace N
+- mod-shift-tab: switch to previous workspace
 - mod-shift-[0..9]: move client to workspace N
 - mod-shift-q: quit neurowm
 - mod-F2: launch app launcher (gmrun)
