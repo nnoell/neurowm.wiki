@@ -4,7 +4,7 @@ The default keyboard bindings can be changed in neurowm (see Configuration). Her
 Keyboard
 ========
 
-- mod-shift-return: launch terminal (urxvt)
+- mod-shift-return: launch terminal (xterm)
 - mod-c: close the focused window
 - mod-j: move focus to the next window
 - mod-k: move focus to the previous window
