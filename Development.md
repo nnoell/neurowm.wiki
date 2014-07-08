@@ -8,7 +8,6 @@ In order to release **version 1** of neurowm, all thoses things must be done:
 
 - Add man page
 - Add xinerama support
-- Add xdotools support
 - Add Java support
 - Add custom app launcher
 - Add more Layouts
