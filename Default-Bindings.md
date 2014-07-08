@@ -33,7 +33,7 @@ Keyboard
 Mouse
 =====
 
-- button1: focus client under pointer position
+- button1: focus client under pointer position (only when client does not have focus)
 - mod-button1: set the window to free mode and move by dragging
 - mod-button2: toggle window into free/tiling mode
 - mod-button3: set the window to free mode and resize by dragging
