@@ -48,7 +48,7 @@ Here is an ascii representation of a Stack with N clients:
 	        |------------|           |------------|                 |------------|
 	        | Region     |           | Region     |                 | Region     |
 	        |------------|           |------------|                 |------------|
-	   .----+-Client     |      .----+-Client     |            .----| Client     |
+	   .----+-Client     |      .----+-Client     |            .----+ Client     |
 	   |    '------------'      |    '------------'            |    '------------'
 	   |                        |                              |
 	   |                        |                              |
