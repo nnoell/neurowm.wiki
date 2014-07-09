@@ -4,7 +4,7 @@ In order to configure neurowm, you must code a **neurowm.c** file in **C languag
 
 A neurowm configuration is just a big struct of type **WMConfig**. This struct must be passed as a parameter to a function called **neurowm** within **neurowm.h** module. There is already an initialized **WMConfig** struct called **defWMConfig** in **config.h** with the default neurowm configuration. Therefore, the simpliest **neurowm.c** you can write is the following:
 
-	#include <neurowm/neurowm.h>
+	#include <neuro/neurowm.h>
 
 	int main() {
 		return neurowm( &defWMConfig );
