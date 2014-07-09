@@ -11,6 +11,7 @@ Keyboard
 - mod-tab: move focus to the previous focused window
 - mod-shift-j: swap the focused window with the next window
 - mod-shift-k: swap the focused window with the previous window
+- mod-shift-p: swap the focused window with the previous focused window
 - mod-space: rotate through the available layout algorithms
 - mod-shift-space: reset the layouts on the current workspace to default
 - mod-t: toggle window into free/tiling mode
@@ -38,4 +39,5 @@ Mouse
 - mod-button2: toggle window into free/tiling mode
 - mod-button3: set the window to free mode and resize by dragging
 - mod-shift-button1: move by dragging the focused window (only float layout)
+- mod-shift-button2: toggle winsow into fullscreen/tiling mode
 - mod-shift-button3: resize by dragging the focused window (only float layout)
