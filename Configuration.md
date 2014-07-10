@@ -1,4 +1,4 @@
-In order to configure neurowm, you must code a **neurowm.c** file in **C language** under **~/.neurowm** directory, then you must compile it and run it in order to see your applied changes. You can do that by restarting X and launching neurowm again, by just pressing the default Mod+q key binding, by or using neurowm binary:
+In order to configure neurowm, you must code a **neurowm.c** file in **C language** under **~/.neurowm** directory, then you must compile it and run it in order to see your applied changes. You can do that by restarting X and launching neurowm again, by just pressing the default Mod+q key binding, or by using neurowm binary:
 
 	neurowm --reload
 
