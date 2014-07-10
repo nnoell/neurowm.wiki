@@ -10,11 +10,11 @@ A neurowm configuration is just a big struct of type **WMConfig**. This struct m
 		return neurowm( &defWMConfig );
 	}
 
-Now, in order to load this default configuration, you need to compile it with neurowm binary:
+Now, in order to load this default configuration, you need to compile it with the neurowm binary:
 
 	neurowm --recompile
 
-Once compiled, just restart neurowm and you will see the your changes applied. You can also compile and reload the configuration file on the fly without restarting X by just pressing the default Mod+Q key binding or using the neurowm binary:
+Once compiled, just restart neurowm and you will see the your applied changes. You can also compile and reload the configuration file on the fly without restarting X by just pressing the default Mod+Q key binding or using the neurowm binary:
 
 	neurowm --reload
 
