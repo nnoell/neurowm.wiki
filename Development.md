@@ -1,4 +1,4 @@
-This is my very first personal and **open source project** and my very first step into **Xlib** so there might be bugs. neurowm is written in C language (as many window managers are) and it is currently under heavy development, so, things might change a lot. If you are very interested to contribute to the project, do not hesitate to contact me.
+This is my very first personal and **open source project** and my very first step into **Xlib** so there might be bugs. neurowm is written in C language (as many window managers are) and it is currently under heavy development, so things might change a lot. If you are very interested to contribute to this project, please do not hesitate to contact me.
 
 
 TODO
