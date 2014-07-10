@@ -14,7 +14,7 @@ Now, in order to load this default configuration, you need to compile it with th
 
 	neurowm --recompile
 
-Once compiled, just restart neurowm and you will see the your applied changes. You can also compile and reload the configuration file on the fly without restarting X by just pressing the default Mod+Q key binding or using the neurowm binary:
+Once compiled, just restart neurowm and you will see the your applied changes. You can also compile and reload the configuration file on the fly without restarting X by just pressing the default Mod+Q key binding or by using the neurowm binary:
 
 	neurowm --reload
 
