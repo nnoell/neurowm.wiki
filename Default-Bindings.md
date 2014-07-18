@@ -9,9 +9,11 @@ Keyboard
 - mod-j: move focus to the next window
 - mod-k: move focus to the previous window
 - mod-tab: move focus to the previous focused window
+- mod-m: move focus to the master window
 - mod-shift-j: swap the focused window with the next window
 - mod-shift-k: swap the focused window with the previous window
 - mod-shift-p: swap the focused window with the previous focused window
+- mod-shift-m: swap the focused window with the master window
 - mod-space: rotate through the available layout algorithms
 - mod-shift-space: reset the layouts on the current workspace to default
 - mod-t: toggle window into free/tiling mode
