@@ -17,10 +17,12 @@ Keyboard
 - mod-space: rotate through the available layout algorithms
 - mod-shift-space: reset the layouts on the current workspace to default
 - mod-t: toggle window into free/tiling mode
+- mod-shift-f: toggle window into fullscreen/tiling mode
 - mod-z: toggle layout into mirror/normal mode
 - mod-x: toggle layout into reflectX/normal mode
 - mod-y: toggle layout into reflectY/normal mode
 - mod-f: toggle layout into full/normal mode
+- mod-o: toggle layout into float/normal mode
 - mod-comma: increment the number of windows in the master area
 - mod-period: deincrement the number of windows in the master area
 - mod-l: expand the master area
