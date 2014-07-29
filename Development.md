@@ -6,9 +6,7 @@ TODO
 
 In order to release **version 1** of neurowm, all these things must be done:
 
-- Add man page
 - Add xinerama support
-- Add Java support
 - Add custom app launcher
 
 
