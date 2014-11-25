@@ -1,6 +1,6 @@
 ## Sections 
 - [[Home]]
 - [[Default Bindings]]
-   - [[Using the default configuration]]
+   - [[Default configuration]]
 - [[Configuration]]
 - [[Development]]
