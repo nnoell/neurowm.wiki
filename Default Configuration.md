@@ -1,4 +1,6 @@
-This section will explain how to create the **main** function in **neurowm.c** loading the structura that holds the default configuration. This default structure is called **defWMConfig** and it lies within the **neuro/config.h** module. You can load it by just passing a reference of it to the **neurowm** function. Here is an example of the simplest neurowm.c:
+This section will explain how to create the **main** function in **neurowm.c** loading the structura that holds the default configuration.
+
+The default structure is called **defWMConfig** and it lies within the **neuro/config.h** module. You can load it by just passing a reference of it to the **neurowm** function. Here is an example of the simplest neurowm.c:
 
     #include <neuro/neurowm.h>
 
@@ -7,4 +9,4 @@ This section will explain how to create the **main** function in **neurowm.c** l
     }
 
 
-Now you can compile it (using **neurowm --recompile** command) and run neurowm, the window manager should be loaded with the default configuration.
+Now you can compile it (using **neurowm --recompile** command) and run neurowm, the window manager should be loaded with the default configuration. Easy right? :)
