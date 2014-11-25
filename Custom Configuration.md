@@ -74,7 +74,8 @@ We need to change at least one of these 13 default fields in order to change the
 
 
 
-#### normBorderColor, currBorderColor, prevBorderColor and freeBorderColor
+normBorderColor, currBorderColor, prevBorderColor and freeBorderColor
+---------------------------------------------------------------------
 
 The type of these 4 fields is a `cont char *`, which is a pointer to a char (aka string) and a valid value for it is a string with a color code in **hexadecimal format**. These 4 fields are used to set the border color of all the windows. In neurowm, a window can have 4 different border colors depending on the mode the window is. The 4 modes a window can be are the following:
 
@@ -126,7 +127,8 @@ An example of a neurowm.c with a custom normBorderColor would be:
 
 
 
-#### borderWidth and borderGap
+borderWidth and borderGap
+-------------------------
 
 These fields are used to configure the border width and gap size of all the windows. Their type value is `int`, and it represents the **size in number of pixels**. Bear in mind that the border Gap is not afctually a border, it is a gap between the tiled windows. It is called border because, in some way, it acts as a wrapper for the window.
 
@@ -172,7 +174,8 @@ Let's add a border width equal to 1 to our previous example:
 
 
 
-#### workspaceSet
+workspaceSet
+------------
 
 Here is where things start to become interesting. As the name says, *workspaceSet* is used to define the set of workspaces for neurowm. If you have a look at the type of the field, you will see that it is an array of pointers to a struct called **Workspace**. This can be a bit confusing a the begining but it is very easy, trust me on this :)
 
