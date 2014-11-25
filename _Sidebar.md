@@ -1,5 +1,5 @@
 ## Sections 
-* [[Home]] - Home
-* [[Default Bindings]] - Default Bindings
-* [[Configuration]] - Configuration
-* [[Development]] - Development
+* [[Home]]
+* [[Default Bindings]]
+* [[Configuration]]
+* [[Development]]
