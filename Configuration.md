@@ -1,7 +1,4 @@
-How to configure neurowm
-========================
-
-Neurowm does not have a configuration file. In order to configure neurowm, you must code the window manager itslef using **C language** and the **neurowm modules**, which means you must have at least a basic C programming level if you want to configure the window manager properly. Neurowm is more like a library to program your own tiling window manager easily, similar to xmonad.
+neurowm does not have a configuration file. In order to configure neurowm, you must code the window manager itslef using **C language** and the **neurowm modules**, which means you must have at least a basic C programming level if you want to configure the window manager properly. Neurowm is more like a library to program your own tiling window manager easily, similar to xmonad.
 
 When you execute neurowm, the process will try to find and run an executable called **myneurowm** under **~/.neurowm/** directory. This executable is created when compiling a source file called **neurowm.c** also under **~./neurowm/** directory with the following command:
 
@@ -12,26 +9,6 @@ If you are using neurowm for the first time, you must create that **neurowm.c** 
     #include <neuro/neurowm.h>
 
 Now, we just need to define a main function to load neurowm. The only way to load neurowm is by invoking a function called **neurowm** defined in neurowm.h. However, this function needs a parameter in order to be run, this parameter is a big structure that holds all the configuration of the window manager. We can either create our own structure or use a default structure that holds the default configuration of neurowm. It is recommended to use the default structure if you are running neurowm for the first time.
-
-
-
-Using the default configuration
-===============================
-
-The default structure is called **defWMConfig** and it lies within the **neuro/config.h** module. You can load it by just passing a reference of it to the **neurowm** function. Here is an example of the simplest neurowm.c:
-
-    #include <neuro/neurowm.h>
-
-    int main() {
-        return neurowm( &defWMConfig );
-    }
-
-
-Now you can compile it (using **neurowm --recompile** command) and run neurowm, the window manager should be loaded with the default configuration.
-
-If you are already running neurowm, you can also compile and reload the changes you made on the fly **without restarting X** by just pressing **mod-q** or by entering the following command:
-
-    $ neurowm --reload
 
 
 
