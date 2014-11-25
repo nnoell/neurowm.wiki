@@ -2,5 +2,5 @@
 * [[Home]]
 * [[Default Bindings]]
 * [[Configuration]]
-** Test
+   * Test
 * [[Development]]
