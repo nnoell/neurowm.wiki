@@ -70,7 +70,7 @@ The advantage of creating your own WMConfig structure instead of using defWMConf
 
 > But it is not funny because we are still loading the default configuration!
 
-We need to change at least one of these 13 default fields in order to change the default behaviour or the default appearance of neurowm. The following pages will explain how to configure each of these fields:
+We need to change at least one of these 13 default fields in order to change the default behaviour or the default appearance of neurowm. Please, refer to the following pages in order to know how to create custom fields:
 
  - [[Borders]]: *normBorderColor*, *currBorderColor*, *prevBorderColor*, *freeBorderColor*, *borderWidth* and *borderGap*.
  - [[Workspaces]]: *workspaceSet* (part 1).
