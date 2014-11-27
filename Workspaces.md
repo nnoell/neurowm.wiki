@@ -101,4 +101,4 @@ Bear in mind that this example will compile without errors because **defLayoutSe
 
 > But what are defLayoutSet and defTogLayoutSet for?
 
-These 2 fields are used for the layout set and toggled layout set respectively. In neurowm, each workspace can have its own set of layouts and toggled layouts.
+These 2 fields are used for the layout set and toggled layout set respectively. In *neurowm*, each workspace can have its own set of layouts and toggled layouts, that is why there are no layout fields in the main configuration structure. As the configuration for the layouts is big, there is a separated [[Layouts]] page that explains how to create them.
