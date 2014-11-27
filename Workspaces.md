@@ -1,6 +1,3 @@
-workspaceSet
-------------
-
 Here is where things start to become interesting. As the name says, *workspaceSet* is used to define the set of workspaces for neurowm. If you have a look at the type of the field, you will see that it is an array of pointers to a struct called **Workspace**. This can be a bit confusing a the begining but it is very easy, trust me on this :)
 
 > Hmmm, why is it an array?
