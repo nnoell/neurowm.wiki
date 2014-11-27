@@ -1,6 +1,6 @@
-neurowm does not have a configuration file. In order to configure neurowm, you must code the window manager itslef using **C language** and the **neurowm modules**, which means you must have at least a basic C programming level if you want to configure the window manager properly. Neurowm is more like a library to program your own tiling window manager easily, similar to xmonad.
+*neurowm* does not have a configuration file. In order to configure neurowm, you must code the window manager itslef using **C language** and the **neurowm modules**, which means you must have at least a basic C programming level if you want to configure the window manager properly. *neurowm* is more like a library to program your own tiling window manager easily, similar to *xmonad*.
 
-When you execute neurowm, the process will try to find and run an executable called **myneurowm** under **~/.neurowm/** directory. This executable is created when compiling a source file called **neurowm.c** also under **~./neurowm/** directory with the following command:
+When you execute *neurowm*, the process will try to find and run an executable called **myneurowm** under **~/.neurowm/** directory. This executable is created when compiling a source file called **neurowm.c** also under **~./neurowm/** directory with the following command:
 
     $ neurowm --recompile
 
