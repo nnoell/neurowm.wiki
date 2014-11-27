@@ -70,7 +70,7 @@ The advantage of creating your own WMConfig structure instead of using defWMConf
 
 > But it is not funny because we are still loading the default configuration!
 
-We need to change at least one of these 13 default fields in order to change the default behaviour or the default appearance of neurowm. The following section will explain how to create your own WMConfig fields :)
+We need to change at least one of these 13 default fields in order to change the default behaviour or the default appearance of neurowm.
 
 
 
