@@ -9,4 +9,4 @@ The default structure is called **defWMConfig** and it lies within the **neuro/c
     }
 
 
-Now you can compile it (using `neurowm --recompile` command) and run *neurowm*, the window manager should be loaded with the default configuration. Easy right? :)
+Now you can compile it (using `neurowm --recompile` command) and run *neurowm*. The window manager should then be loaded with the default configuration. Easy right? :)
