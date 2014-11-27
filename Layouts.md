@@ -1,3 +1,5 @@
+This section will explain how to create our own **layouts** and **togLayouts** fields from workspaceSet.
+
 The type for both fields is an array of pointers to a `LayoutConf struct`. If we want to create our own layout set and toggle layout set we must create an array of pointers, like we did for the workspaceSet.
 
 The **layouts** field from the main structure is used to declare the set of layouts you want the workspace to have. Since you can only have one layout at a time, **Mod-Space** key binding will rotate through all layouts declared here. If you want to jump directly to a specific layout, you must then declare it in **togLayouts** field and bind it to a specific key (see keys section), useful for Full or Float layouts.
