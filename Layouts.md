@@ -206,7 +206,7 @@ The output will be something like that:
     |     |       |     |
     '-----+-------+-----'
 
-Comprende? basically we applied reflXMod to the mirror tallArrL arrange. In *neurowm*, it is also possible to use an arrange algorithm with several parameters and change the behaviour of it. However, since C language does not allow the function currying technique, we have to set the parameters with the **as** field. At the moment, in *neurowm* there is just one arrange algorithm that is called with several parameters: tallArrL.
+Comprende? basically we applied reflXMod to the mirror tallArrL arrange. In *neurowm*, it is also possible to use an arrange algorithm with several parameters and change the behaviour of it. However, since C language does not allow function currying, we have to set the parameters with the **as** field of LayoutConf struct. At the moment, in *neurowm* there is just one arrange algorithm that is called with several parameters: tallArrL.
 
 
 
