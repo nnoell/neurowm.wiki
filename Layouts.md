@@ -92,7 +92,7 @@ At the moment we only know how to change a few options for a layout, but we do n
 
 > Great!, what the hell is that?
 
-This is a **function pointer**. In this case, it is a function pointer that takes one parameter which is a pointer to a struct called `Arrange` and returns another pointer to a struct called `Arrange`. That means you can set `arrangeFunc` field from LayoutConf struct to any function that takes 1 parameter of type `Arrange *` and also returns a value of type `Arrange *`.
+This is a **function pointer**. In this case, it is a function pointer that takes one parameter which is a pointer to a struct called `Arrange` and returns another pointer to a struct called `Arrange`. That means you can set `arrangeFunc` field to any function that takes 1 parameter of type `Arrange *` and returns a value of type `Arrange *`.
 
 *neurowm* has already 4 functions that matches this signature, they are declared in **neuro/layout.h** and each one of them has a specific arrange algorithm:
 
