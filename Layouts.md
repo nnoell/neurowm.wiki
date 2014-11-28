@@ -193,7 +193,7 @@ As mentioned before, since mod operators with Arrange struct follow the morphism
 
 Here is an example of a LayoutConf using the common tiling algorithm with mirrModL and reflXModL:
 
-    static const LayoutConf tileMirrorX[] = { { "Tile",  tallArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, mirrModL | reflXModL,   True,        {1.0f, 0.5f, 0.03f} } };
+    static const LayoutConf tileMirrorX[] = { { "TileMirrorX",  tallArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, mirrModL | reflXModL,   True,        {1.0f, 0.5f, 0.03f} } };
 
 The output will be something like that:
 
