@@ -27,7 +27,7 @@ Because **tile** (and all layouts defined there) is actually not a *layout*, it 
     };
 
 
-Don't panic! it is easier than you think :P. Basically, a `struct layoutConf` has only **9 fields**, forget about the ***Func** and **as** fields for now (2nd, 3rd, 4th, 5th and 9th), we will see that later and we will explain the easy ones first. The type of the other fields is very simple (`unsigned int`, `Bool`, `char *` and `float [4]`) and the description of them is as follow:
+Don't panic! it is easier than you think :P. Basically, a `struct layoutConf` has only **9 fields**, forget about the **\*Func** and **as** fields for now (2nd, 3rd, 4th, 5th and 9th), we will see that later and we will explain the easy ones first. The type of the other fields is very simple (`unsigned int`, `Bool`, `char *` and `float [4]`) and the description of them is as follow:
 
   - **name**: this is the name of the layout, it can be set using a string literal, variable or macro.
   - **region**: this is the region where the layout will arrange the windows, it is an array of 4 floats because the values must be a percentage of the screen (X, Y, Width and Height).
