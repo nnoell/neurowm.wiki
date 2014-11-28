@@ -104,16 +104,27 @@ This is a **function pointer**. In this case, it is a function pointer that take
 
 **tallArrL**: this is the common tiling algorithm, it keeps the master window to one side of the screen and stack the rest in the other side, like that
 
+    normal: notModL
     .---------+---------.
     |         |    2    |        1: Master Window
     |         +---------+        2: 1st Slave Window
-    |   1     |    3    |        3: 2nd Slave Window
+    |    1    |    3    |        3: 2nd Slave Window
     |         +---------+        4: 3rd Slave Window
     |         |    4    |
     '---------+---------'
 
+    mirror: mirrModL         reflect X: reflXModL     reflect Y: reflYModL
+    .-------------------.    .---------+---------.    .---------+---------.
+    |         1         |    |    2    |         |    |         |    4    |
+    |                   |    +---------+         |    |         +---------+
+    +-----+-------+-----+    |    3    |    1    |    |    1    |    3    |
+    |  2  |   3   |  4  |    +---------+         |    |         +---------+
+    |     |       |     |    |    4    |         |    |         |    2    |
+    '-----+-------+-----'    '---------+---------'    '---------+---------'
+
 **gridArrL**: this is a grid algorithm, it tries to keep the same number of rows and columns:
 
+    normal: notModL
     .---------+---------.
     |    1    |    2    |        1: Master Window
     |         |         |        2: 1st Slave Window
@@ -122,8 +133,19 @@ This is a **function pointer**. In this case, it is a function pointer that take
     |         |         |
     '---------+---------'
 
+    mirror: mirrModL         reflect X: reflXModL     reflect Y: reflYModL
+    .---------+---------.    .---------+---------.    .---------+---------.
+    |    1    |    3    |    |    2    |    1    |    |    3    |    4    |
+    |         |         |    |         |         |    |         |         |
+    +---------+---------+    +---------+---------+    +---------+---------+
+    |    2    |    4    |    |    4    |    3    |    |    1    |    2    |
+    |         |         |    |         |         |    |         |         |
+    '---------+---------'    '---------+---------'    '---------+---------'
+
+
 **fullArrL**: this will make all windows as big as the layout region. The focused window will be on top of the stacking order:
 
+    normal: notModL
     .-------------------.
     |                   |        1: Master Window (bottom of the stack)
     |                   |        2: 1st Slave Window
@@ -132,8 +154,18 @@ This is a **function pointer**. In this case, it is a function pointer that take
     |                   |
     '-------------------'
 
+    mirror: mirrModL         reflect X: reflXModL     reflect Y: reflYModL
+    .-------------------.    .-------------------.    .-------------------.
+    |                   |    |                   |    |                   |
+    |                   |    |                   |    |                   |
+    |         4         |    |         4         |    |         4         |
+    |                   |    |                   |    |                   |
+    |                   |    |                   |    |                   |
+    '-------------------'    '-------------------'    '-------------------'
+
 **floatArrL**: this will not arrange the windows, they will be mapped using the default size and position:
 
+    normal: notModL
     .-------------------.
     |   .-----.         |        1: Master Window
     |   |  2  |-----.   |        2: 1st Slave Window
