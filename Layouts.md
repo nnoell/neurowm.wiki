@@ -1,19 +1,17 @@
-This section will explain how to create our own **layouts** and **togLayouts** fields from workspaceSet.
+This section will explain how to create our own *layouts* and *togLayouts* fields from `struct WMConfig`'s *workspaceSet* field.
 
-The type for both fields is an array of pointers to a `LayoutConf struct`. If we want to create our own layout set and toggle layout set we must create an array of pointers, like we did for the workspaceSet.
+The *layouts* field is used to define the set of layouts you want the workspace to have. Since you can only have one layout at a time, `Mod-Space` key binding will rotate through all layouts declared in there. If you want to jump directly to a specific layout, you must then declare it in *togLayouts* field and bind it to a specific key (see [[Keys]] section), useful for Full or Float layouts. The type for both fields is an array of pointers to a `struct LayoutConf`, so, if we want to create our own **layout set** or **toggle layout set** we must create 1 or 2 array of pointers, like we did for the *workspaceSet*.
 
-The **layouts** field from the workspace structure is used to declare the set of layouts you want the workspace to have. Since you can only have one layout at a time, `Mod-Space` key binding will rotate through all layouts declared there. If you want to jump directly to a specific layout, you must then declare it in **togLayouts** field and bind it to a specific key (see [[Keys]] section), useful for Full or Float layouts.
-
-It is useless to explain how to create and array of pointers to LayoutConf as both fields have the same type. In this example I will only create the array for the **layouts** field, however, bear in mind you can do the same thing for **togLayouts** field. Here we go:
+It is useless to explain how to create and array of pointers to `struct LayoutConf` for each field as both of them have the same type. In this example, we will only create the array for the *layouts* field, however, bear in mind you can do the same thing for *togLayouts* field. Here we go:
 
     static const LayoutConf *myLayoutSet[] = { tile, mirr, grid, NULL };
 
 
-Again, as all array pointers, you must end the array with `NULL`, otherwise neurowm will core dump. You can add as many layouts as you want, you can even add the same layout multiple times if you want to play with neurowm. The previous example shows a set of 3 layouts: `tile`, `mirr` and `grid`. The compiler will display errors if you try to compile that because `tile`, `mirr` and `grid` are not defined anywhere. We must define them as we did with `w0`, `w1`, `w2` ...
+Again, as all array pointers, you must be `NULL` terminated, otherwise *neurowm* will core dump. You can add as many layouts as you want, you can even add the same layout multiple times if you want to play a bit. The previous example shows a set of 3 layouts: **tile**, **mirr** and **grid**. The compiler will display errors if you try to compile that because the 2 layouts are not defined anywhere. We must define them as we did with **ws0**, **ws1**, **ws2** ...
 
-> why are there not default values for them? many users will want these classic layouts...
+> why are there not default values for them?
 
-Because `tile` (and all layouts defined there) is actually not a *layout*, it is a *layout configuration*. Let's have a look at *LayoutConf structure* (defined in **neuro/general.h**) to understand that:
+Because **tile** (and all layouts defined there) is actually not a *layout*, it is a *layout configuration*, that is why the type is called like that. Let's have a look at the declaration `struct LayoutConf` in **neuro/general.h**) to understand that:
 
     typedef struct LayoutConf LayoutConf;
     struct LayoutConf {
@@ -29,19 +27,18 @@ Because `tile` (and all layouts defined there) is actually not a *layout*, it is
     };
 
 
-Don't panic! it is easier than you think :P. Basically, a layoutConf struct has only **9 fields**, forget about the "*Func" and "as" fields for now (2nd, 3rd, 4th, 5th and 9th), we will see that later. The type of the other fields is very simple (`unsigned int`, `Bool`, `char *` and `float [4]`) and the description of them is as follow:
+Don't panic! it is easier than you think :P. Basically, a `struct layoutConf` has only **9 fields**, forget about the `*Func` and `as` fields for now (2nd, 3rd, 4th, 5th and 9th), we will see that later and we will explain the easy ones first. The type of the other fields is very simple (`unsigned int`, `Bool`, `char *` and `float [4]`) and the description of them is as follow:
 
-  - name: this is the name of the layout, it can be set using a string literal, variable or macro.
-  - region: this is the region where the layout will arrange the windows, it is an array of 4 floats because the values must be a percentage of the screen (X, Y, Width and Height).
-  - mod: this is used to specify the modification of the arrange algorithm, there are 4 mods available and they can be combined with the bitwise or operator (`|`). The 4 mods are:
+  - **name**: this is the name of the layout, it can be set using a string literal, variable or macro.
+  - **region**: this is the region where the layout will arrange the windows, it is an array of 4 floats because the values must be a percentage of the screen (X, Y, Width and Height).
+  - **mod**: this is used to specify the modification of the arrange algorithm, there are 4 mods available and they can be combined with the bitwise or operator (`|`). The 4 mods are:
      - `notModL`: will not apply any modification to the arrange algorithm.
      - `mirrModL`: will swap X axis with Y axis
      - `reflXModL`: will reflect the layout horizontally
      - `reflYmodL`: will reflect the layout vertically
-  - followMouse: if `True`, windows will gain focus when the mouse is over them. If `False`, windows will only gain focus if you left click on them. It might be useful to set it to `False` for float layouts as it might be annoying to lose the focus when moving the pointer.
+  - **followMouse**: if `True`, windows will gain focus when the mouse is over them. If `False`, windows will only gain focus if you left click on them.
 
-
-Let's see an example by creating `tile`, `mirr` and `grid` pointers:
+Let's see an example by creating **tile**, **mirr** and **grid** pointers:
 
     #include <neuro/neurowm.h>
 
@@ -80,19 +77,17 @@ Let's see an example by creating `tile`, `mirr` and `grid` pointers:
         return neurowm( &myWMConfig );
     }
 
-We have added our array of pointers (called `myLayoutSet`) to our 3 Workspace structs. That means all workspaces will have the same set of layouts. As said before, you can create a different set of layouts for each workspace as **layouts** and **togLayouts** fields are at workspace level.
+We have added our array of pointers (called **myLayoutSet**) to our 3 `struct Workspace`. That means all workspaces will have the same set of layouts. As said before, you can create a different set of layouts for each workspace as *layouts* and *togLayouts* fields are at workspace level.
 
-Regarding the layout configuration, you can see that `tile` structure has name set to "Tile" and uses all screen space because the region starts at the position X=0.0, Y=0.0 and has 100% width (1.0) and 100% height (1.0). It does not apply any layout modifier because the mod field is set to `notModL` and all windows will gain focus when the pointer is over them because followMouse field is set to `True`.
+If you look at the previous example, you can see that **tile** is pointing to a structure that has the **name field** set to `"Tile"` and uses all screen area because the **region field** starts at the position X=0 (`0.0`), Y=0 (`0.0`) and has 100% width (`1.0`) and 100% height (`1.0`). It does not apply any layout modifier because the **mod field** is set to `notModL` and all windows will gain focus when the pointer is over them because **followMouse field** is set to `True`. In Addition, this configuration will compile without errors because `tallArrL`, `gridArrL`, `allBorderColorC`, `smartBorderWidthC` and `alwaysBorderGapC` pointers are declared in **neuro/Layout.h**.
 
-This will compile without errors because `tallArrL`, `gridArrL`, `allBorderColorC`, `smartBorderWidthC` and `alwaysBorderGapC` pointers are declared in **neuro/Layout.h**.
-
-At the moment we only know how to change a few options for a layout, but we do not know how to change the arrange algorithm! which is the most important thing. The second field of LayoutConf struct (called `arrangeFunc`) is used to tell *neurowm* what arrange algorithm it must use to arrange the windows. If you check the type of the field, you can see that it is `ArrangeF` and its declaration lives in neuro/general.h:
+At the moment we only know how to change a few options for a layout, but we do not know how to change the **arrange algorithm**, which is the most important thing. The second field of `struct LayoutConf` (called **arrangeFunc**) is used to tell *neurowm* what arrange algorithm it must use to arrange the windows. If you check the type of the field, you can see that it is `struct ArrangeF` and its declaration lives in neuro/general.h:
 
     typedef Arrange *(*ArrangeF)(Arrange *);
 
 > Great!, what the hell is that?
 
-This is a **function pointer**. In this case, it is a function pointer that takes one parameter which is a pointer to a struct called `Arrange` and returns another pointer to a struct called `Arrange`. That means you can set `arrangeFunc` field to any function that takes 1 parameter of type `Arrange *` and returns a value of type `Arrange *`.
+This is a **function pointer**. In this case, it is a function pointer that takes one parameter which is a pointer to `struct Arrange` and returns another pointer to `struct Arrange`. That means you can set **arrangeFunc field** to any function that takes 1 parameter of type `struct Arrange *` and returns a value of type `struct Arrange *`.
 
 *neurowm* has already 4 functions that match this signature, they are declared in **neuro/layout.h** and each one of them has a specific arrange algorithm:
 
@@ -147,10 +142,10 @@ This is a **function pointer**. In this case, it is a function pointer that take
 
     normal: notModL
     .-------------------.
-    |                   |        1: Master Window (bottom of the stack)
-    |                   |        2: 1st Slave Window
-    |         4         |        3: 2nd Slave Window
-    |                   |        4: 3rd Slave Window (top of the stack)
+    |                   |        1: Master Window (bottom of the stack, cannot see)
+    |                   |        4: 1st Slave Window (top of the stack)
+    |         4         |
+    |                   |
     |                   |
     '-------------------'
 
@@ -184,14 +179,14 @@ This is a **function pointer**. In this case, it is a function pointer that take
     '-------------------'    '-------------------'    '-------------------'
 
 
-That said, you can now see that `tile` pointer to LayoutConf struct has the **arrangeFunc** field set to `tallArrL` function pointer, which means the window manager will use the common tiling algorithm to arrange the windows. Also, no modifications will be done after the arrange function is called because **mod** field is set to `notModL`.
+That said, you can now see that **tile** pointer to `struct LayoutConf` has the *arrangeFunc* field* set to *tallArrL* function pointer, which means the window manager will use the common tiling algorithm to arrange the windows. Also, no modifications will be done after the arrange function is called because *mod* field is set to `notModL`.
 
-As mentioned before, since mod operators with Arrange struct follow the 2 morphism laws, you can combine any mod operator with bitwise or operator (`|`) to produce the desired effect (`notModL` acts as the **Identity** axiom):
+As mentioned before, since mod operators on `struct Arrange` follow the 2 morphism laws, you can combine any mod operator with the bitwise or operator (`|`) to produce the desired effect (`notModL` acts as the **Identity** axiom):
 
     notModL * mirrModL === mirrModL * notModL
     ( mirrModL * reflXModL ) * reflYModL === mirrModL * ( reflXModL * reflYModL )
 
-Here is an example of a LayoutConf using the common tiling algorithm with mirrModL and reflXModL:
+Here is an example of a pointer to `struct LayoutConf` using the common tiling algorithm with `mirrModL` and `reflXModL`:
 
     static const LayoutConf tileMirrorX[] = { { "TileMirrorX",  tallArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, mirrModL | reflXModL,   True,        {1.0f, 0.5f, 0.03f} } };
 
@@ -206,19 +201,17 @@ The output will be something like that:
     |     |       |     |
     '-----+-------+-----'
 
-Comprende? basically we applied reflXMod to the mirror tallArrL arrange.
+See? basically we applied `reflXMod` to the *mirrored tallArrL arrange*.
 
-In *neurowm*, it is also possible to use an arrange algorithm with several parameters and change the behaviour of it. However, since C language does not allow function currying, we have to set the parameters with the **as** field of LayoutConf struct. 
+In *neurowm*, it is also possible to use an arrange algorithm with several **parameters** and change the behaviour of it. However, since C language does not allow function currying, we have to set the parameters with the **as field** of `struct LayoutConf`. 
 
-The type of this field is `float [ ARRSET_MAX ]` which is an array of 8 floats (ARRSET_MAX is a macro in **neuro/general.h** and its value is 8). That means we can use 8 parameters at the most, which is a lot because, at the moment, there is no arrange algorithm that uses more than 8 parameters. Actually, there is just one arrange algorithm that is called with more than 0 parameters, it is tallArrL and it uses 3 parameters.
+The type of this field is an array of `float`. The size of the array is defined by `ARRSET_MAX` macro (declared in **neuro/general.h**) and its value is 8. That means we can use 8 parameters at the most, which is a lot because, at the moment, there is no arrange algorithm that uses more than 8 parameters. Actually, there is just one arrange algorithm that is called with more than 0 parameters, this arrange algorithm is **tallArrL ** and it uses 3 parameters.
 
- - The first parameter is the number of windows mapped in the master area: 0, 1, 2, 3...
- - The second one is the size of the master area, it must be a percentage value between 0.0 and 1.0.
- - The last one is the step size of the master area when resizing it with `Mod-L` or `Mod-H`. It must be also a percentage value.
+ - The first parameter is the **number of windows mapped in the master area**: 0, 1, 2, 3...
+ - The second one is the **size of the master area**, it must be a percentage value between 0.0 and 1.0.
+ - The last one is the **step size of the master area** when resizing it with `Mod-L` or `Mod-H`. It must also be a percentage value.
 
-In the previous example, the `tile` LayoutConf has these parameters set to `{1.0f, 0.5f, 0.03f}`. That means that the master area will be as big as half of the screen (0.5 is 50%), the master area will have 1 window and the step size is 3% (0.03).
-
-We can change that and make tarrArrL to use 60% of the screen for the master area with 2 windows at the most in on it (not 1 as before) by setting the parameters to `{2.0f, 0.6f, 0.03f}`. The output will be:
+In the previous example, the *tile* pointer structure has these parameters set to `{1.0f, 0.5f, 0.03f}`. That means that the master area will be as big as half of the screen (0.5 is 50%), the master area will have 1 window and the step size is 3% (0.03). We can change that and make *tarrArrL* to use 60% of the screen for the master area with 2 windows at the most on it (not 1 as before) by setting the parameters to `{2.0f, 0.6f, 0.03f}`. The output will be:
 
     normal: notModL
     .-------------+-----.
@@ -229,11 +222,11 @@ We can change that and make tarrArrL to use 60% of the screen for the master are
     |             |  5  |        5: 4th Slave Window
     '--------- ---------'
 
-It is very important to set these 3 parameters if we are using `tallArrL` algorithm, otherwise the parameters will be set to an undefined value or 0 if we defined a static structure. Also, you might want to have a look at the [[Advanced]] configuration page if you want to create your own arrange algorithms.
+Note that it is very important to set these 3 parameters if we are using `tallArrL` algorithm, otherwise the parameters will be set to an undefined value or to 0 if we defined a `static` structure. You might want to have a look at the [[Advanced]] configuration page if you want to create your own arrange algorithms.
 
-The last thing to explain is the 3 border fields from LayoutConf struct: **borderColorFunc**, **borderWidthFunc** and **borderGapFunc**. These fields are not really important as they only change the appearance of the layout borders, however, some users might find this useful because you can make the borders to behave dynamically :)
+The last thing to explain in order to finish the layout configuration is the 3 border fields from `struct LayoutConf`: **borderColorFunc**, **borderWidthFunc** and **borderGapFunc**. These fields are not really important as they only change the appearance of the layout borders, however, some users might find these useful because you can make the borders to behave dynamically :)
 
-As in arrangeFunc field, the type of these 3 fields is a function pointer that changes the border colour, width and gap of the current layout. You can create your own functions (see [[Advanced]] section), however, there are already 3 common functions for each field that match each field's signature declared in **neuro/client.h**:
+As in *arrangeFunc* field, the type of these 3 fields is a function pointer that changes the **border colour**, **width** and **gap** of the specific layout. You can create your own functions (see [[Advanced]] section), however, there are already 3 common functions for each field that match each field's signature declared in **neuro/client.h**:
 
     //Border Color
     Color onlyCurrBorderColorC( const CliPtr c );
