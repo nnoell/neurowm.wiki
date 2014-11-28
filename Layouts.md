@@ -31,7 +31,7 @@ Don't panic! it is easier than you think :P. Basically, a `struct layoutConf` ha
 
   - **name**: this is the name of the layout, it can be set using a string literal, variable or macro.
   - **region**: this is the region where the layout will arrange the windows, it is an array of 4 floats because the values must be a percentage of the screen (X, Y, Width and Height).
-  - **mod**: this is used to specify the modification of the arrange algorithm, there are 4 mods available and they can be combined with the bitwise or operator (`|`). The 4 mods are:
+  - **mod**: this is used to specify the modification of the arrange algorithm, there are 4 mods available and they can be combined with the bitwise or operator `|`. The 4 mods are:
      - `notModL`: will not apply any modification to the arrange algorithm.
      - `mirrModL`: will swap X axis with Y axis
      - `reflXModL`: will reflect the layout horizontally
@@ -181,7 +181,7 @@ This is a **function pointer**. In this case, it is a function pointer that take
 
 That said, you can now see that **tile** pointer to `struct LayoutConf` has the *arrangeFunc* field* set to *tallArrL* function pointer, which means the window manager will use the common tiling algorithm to arrange the windows. Also, no modifications will be done after the arrange function is called because *mod* field is set to `notModL`.
 
-As mentioned before, since mod operators on `struct Arrange` follow the 2 morphism laws, you can combine any mod operator with the bitwise or operator (`|`) to produce the desired effect (`notModL` acts as the **Identity** axiom):
+As mentioned before, since mod operators on `struct Arrange` follow the 2 morphism laws, you can combine any mod operator with the bitwise or operator `|` to produce the desired effect (`notModL` acts as the **Identity** axiom):
 
     notModL * mirrModL === mirrModL * notModL
     ( mirrModL * reflXModL ) * reflYModL === mirrModL * ( reflXModL * reflYModL )
