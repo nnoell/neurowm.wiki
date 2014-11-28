@@ -233,7 +233,7 @@ It is very important to set these 3 parameters if we are using `tallArrL` algori
 
 The last thing to explain is the 3 border fields from LayoutConf struct: **borderColorFunc**, **borderWidthFunc** and **borderGapFunc**. These fields are not really important as they only change the appearance of the layout borders, however, some users might find this useful because you can make the borders to behave dynamically :)
 
-As in arrangeFunc field, the type of these 3 fields is a function pointer that change the border colour, width and gap of the current layout. You can create your own functions (see [[Advanced]] section), however, there are already 3 common functions for each field that match each field's signature declared in **neuro/client.h**:
+As in arrangeFunc field, the type of these 3 fields is a function pointer that changes the border colour, width and gap of the current layout. You can create your own functions (see [[Advanced]] section), however, there are already 3 common functions for each field that match each field's signature declared in **neuro/client.h**:
 
     //Border Color
     Color onlyCurrBorderColorC( const CliPtr c );
