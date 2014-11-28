@@ -186,4 +186,30 @@ This is a **function pointer**. In this case, it is a function pointer that take
 
 That said, you can now see that `tile` pointer to LayoutConf struct has the **arrangeFunc** field set to `tallArrL` function pointer, which means the window manager will use the common tiling algorithm to arrange the windows. Also, no modifications will be done after the arrange function is called because **mod** field is set to `notModL`.
 
+As mentioned before, since mod operators with Arrange struct follow the morphism laws, you can combine any mod operator with bitwise or operator (`|`) to produce the desired effect. `notModL` acts as the **Identity** axiom:
+
+    notModL * mirrModL === mirrModL * notModL
+    ( mirrModL * reflXModL ) * reflYModL === mirrModL * ( reflXModL * reflYModL )
+
+Here is an example of a LayoutConf using the common tiling algorithm with mirrModL and reflXModL:
+
+    static const LayoutConf tileMirrorX[] = { { "Tile",  tallArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, mirrModL | reflXModL,   True,        {1.0f, 0.5f, 0.03f} } };
+
+The output will be something like that:
+
+    mod: mirrModL | reflXModL
+    .-------------------.
+    |         1         |        1: Master Window
+    |                   |        2: 1st Slave Window
+    |-----+-------+-----|        3: 2nd Slave Window
+    |  4  |   3   |  2  |        4: 3rd Slave Window
+    |     |       |     |
+    '-----+-------+-----'
+
+Comprende? basically we applied reflXMod to the mirror tallArrL arrange. In *neurowm*, it is also possible to use an arrange algorithm with several parameters and change the behaviour of it. However, since C language does not allow the function currying technique, we have to set the parameters with the **as** field. At the moment, in *neurowm* there is just one arrange algorithm that is called with several parameters: tallArrL.
+
+
+
+
 TODO...
+
