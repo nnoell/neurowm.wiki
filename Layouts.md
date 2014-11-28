@@ -80,7 +80,7 @@ Let's see an example by creating `tile`, `mirr` and `grid` pointers:
         return neurowm( &myWMConfig );
     }
 
-We have added our array of pointers (called `myLayoutSet`) to our 3 Workspace structs. That means all workspaces will have the same set of layouts. As said before, you can create a different set of layouts for each workspace as **layouts** and **togLayouts** fields are workspace level.
+We have added our array of pointers (called `myLayoutSet`) to our 3 Workspace structs. That means all workspaces will have the same set of layouts. As said before, you can create a different set of layouts for each workspace as **layouts** and **togLayouts** fields are at workspace level.
 
 Regarding the layout configuration, you can see that `tile` structure has name set to "Tile" and uses all screen space because the region starts at the position X=0.0, Y=0.0 and has 100% width (1.0) and 100% height (1.0). It does not apply any layout modifier because the mod field is set to `notModL` and all windows will gain focus when the pointer is over them because followMouse field is set to `True`.
 
