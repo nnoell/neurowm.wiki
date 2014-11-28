@@ -1,4 +1,4 @@
-This section will explain how to create our own *layouts* and *togLayouts* fields from `struct WMConfig`'s *workspaceSet* field.
+This section will explain how to create our own **layouts** and **togLayouts** fields from `struct WMConfig`'s *workspaceSet* field.
 
 The *layouts* field is used to define the set of layouts you want the workspace to have. Since you can only have one layout at a time, `Mod-Space` key binding will rotate through all layouts declared in there. If you want to jump directly to a specific layout, you must then declare it in *togLayouts* field and bind it to a specific key (see [[Keys]] section), useful for Full or Float layouts. The type for both fields is an array of pointers to a `struct LayoutConf`, so, if we want to create our own **layout set** or **toggle layout set** we must create 1 or 2 array of pointers, like we did for the *workspaceSet*.
 
