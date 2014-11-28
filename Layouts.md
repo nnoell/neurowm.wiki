@@ -174,7 +174,7 @@ This is a **function pointer**. In this case, it is a function pointer that take
     |     '---------'   |
     '-------------------'
 
-    normal: mirrModL         reflect X: reflXModL     reflect Y: reflYModL
+    mirror: mirrModL         reflect X: reflXModL     reflect Y: reflYModL
     .-------------------.    .-------------------.    .-------------------.
     |   .-----.         |    |         .-----.   |    |     .---------.   |
     |   |  2  |-----.   |    |   .-----|  2  |   |    |     |    1    |   |
@@ -184,5 +184,6 @@ This is a **function pointer**. In this case, it is a function pointer that take
     '-------------------'    '-------------------'    '-------------------'
 
 
+That said, you can now see that `tile` pointer to LayoutConf struct has the **arrangeFunc** field set to `tallArrL` function pointer, which means the window manager will use the common tiling algorithm to arrange the windows. Also, no modifications will be done after the arrange function is called because **mod** field is set to `notModL`.
 
 TODO...
