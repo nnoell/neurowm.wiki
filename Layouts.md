@@ -206,10 +206,14 @@ The output will be something like that:
     |     |       |     |
     '-----+-------+-----'
 
-Comprende? basically we applied reflXMod to the mirror tallArrL arrange. In *neurowm*, it is also possible to use an arrange algorithm with several parameters and change the behaviour of it. However, since C language does not allow function currying, we have to set the parameters with the **as** field of LayoutConf struct. At the moment, in *neurowm* there is just one arrange algorithm that is called with several parameters: tallArrL.
+Comprende? basically we applied reflXMod to the mirror tallArrL arrange. In *neurowm*, it is also possible to use an arrange algorithm with several parameters and change the behaviour of it. However, since C language does not allow function currying, we have to set the parameters with the **as** field of LayoutConf struct. 
+
+The type of this field is `float [ ARRSET_MAX ]` which is an array of 8 floats (ARRSET_MAX is a macro in **neuro/general.h** and its value is 8). That means we can use 8 parameters at the most, which is a lot because, at the moment, there is no arrange algorithm that uses more than 8 parameters. Actually, there is just one arrange algorithm that is called with more than 0 parameters, it is tallArrL and it uses 3 parameters.
+
+
+
 
 
 
 
 TODO...
-
