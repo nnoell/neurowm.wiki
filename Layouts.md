@@ -227,7 +227,7 @@ We can change that and make tarrArrL to use 60% of the screen for the master are
     |             |  5  |        5: 4th Slave Window
     '--------- ---------'
 
-
+It is very important to set these 3 parameters if we are using `tallArrL` algorithm, otherwise the parameters will be set to an undefined value or 0 if we defined a static structure.
 
 
 
