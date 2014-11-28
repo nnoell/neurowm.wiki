@@ -7,7 +7,7 @@ It is useless to explain how to create and array of pointers to `struct LayoutCo
     static const LayoutConf *myLayoutSet[] = { tile, mirr, grid, NULL };
 
 
-Again, as all array pointers, you must be `NULL` terminated, otherwise *neurowm* will core dump. You can add as many layouts as you want, you can even add the same layout multiple times if you want to play a bit. The previous example shows a set of 3 layouts: **tile**, **mirr** and **grid**. The compiler will display errors if you try to compile that because the 2 layouts are not defined anywhere. We must define them as we did with **ws0**, **ws1**, **ws2** ...
+Again, as all array pointers, you must be `NULL` terminated, otherwise *neurowm* will core dump. You can add as many layouts as you want, you can even add the same layout multiple times if you want to play a bit. The previous example shows a set of 3 layouts: **tile**, **mirr** and **grid**. The compiler will display errors if you try to compile that because the 2 layouts are not defined anywhere. We must define them as we did for **ws0**, **ws1**, **ws2** ...
 
 > why are there not default values for them?
 
