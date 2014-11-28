@@ -102,7 +102,7 @@ This is a **function pointer**. In this case, it is a function pointer that take
     Arrange *floatArrL( Arrange *a );
 
 
-`tallArrL`: this is the common tiling algorithm, it keeps the master window to one side of the screen and stack the rest in the other side, like that
+**tallArrL**: this is the common tiling algorithm, it keeps the master window to one side of the screen and stack the rest in the other side, like that
 
     .---------+---------.
     |         |    2    |        1: Master Window
@@ -112,7 +112,7 @@ This is a **function pointer**. In this case, it is a function pointer that take
     |         |    4    |
     '---------+---------'
 
-`gridArrL`: this is a grid algorithm, it tries to keep the same number of rows and columns:
+**gridArrL**: this is a grid algorithm, it tries to keep the same number of rows and columns:
 
     .---------+---------.
     |    1    |    2    |        1: Master Window
@@ -122,7 +122,7 @@ This is a **function pointer**. In this case, it is a function pointer that take
     |         |         |
     '---------+---------'
 
-`fullArrL`: this will make all windows as big as the layout region. The focused window will be on top of the stacking order:
+**fullArrL**: this will make all windows as big as the layout region. The focused window will be on top of the stacking order:
 
     .-------------------.
     |                   |        1: Master Window (bottom of the stack)
@@ -132,7 +132,7 @@ This is a **function pointer**. In this case, it is a function pointer that take
     |                   |
     '-------------------'
 
-`floatArrL`: this will not arrange the windows, they will be mapped using the default size and position:
+**floatArrL**: this will not arrange the windows, they will be mapped using the default size and position:
 
     .-------------------.
     |   .-----.         |        1: Master Window
