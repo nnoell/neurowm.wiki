@@ -186,7 +186,7 @@ This is a **function pointer**. In this case, it is a function pointer that take
 
 That said, you can now see that `tile` pointer to LayoutConf struct has the **arrangeFunc** field set to `tallArrL` function pointer, which means the window manager will use the common tiling algorithm to arrange the windows. Also, no modifications will be done after the arrange function is called because **mod** field is set to `notModL`.
 
-As mentioned before, since mod operators with Arrange struct follow the morphism laws, you can combine any mod operator with bitwise or operator (`|`) to produce the desired effect. `notModL` acts as the **Identity** axiom:
+As mentioned before, since mod operators with Arrange struct follow the 2 morphism laws, you can combine any mod operator with bitwise or operator (`|`) to produce the desired effect (`notModL` acts as the **Identity** axiom):
 
     notModL * mirrModL === mirrModL * notModL
     ( mirrModL * reflXModL ) * reflYModL === mirrModL * ( reflXModL * reflYModL )
@@ -210,7 +210,22 @@ Comprende? basically we applied reflXMod to the mirror tallArrL arrange. In *neu
 
 The type of this field is `float [ ARRSET_MAX ]` which is an array of 8 floats (ARRSET_MAX is a macro in **neuro/general.h** and its value is 8). That means we can use 8 parameters at the most, which is a lot because, at the moment, there is no arrange algorithm that uses more than 8 parameters. Actually, there is just one arrange algorithm that is called with more than 0 parameters, it is tallArrL and it uses 3 parameters.
 
+ - The first parameter is the number of windows mapped in the master area: 0, 1, 2, 3...
+ - The second one is the size of the master area, it must be a percentage value between 0.0 and 1.0.
+ - The last one is the step size of the master area when resizing it with `Mod-L` or `Mod-H`. It must be also a percentage value.
 
+In the previous example, the `tile` LayoutConf has these parameters set to `{1.0f, 0.5f, 0.03f}`. That means that the master area will be as big as half of the screen (0.5 is 50%), the master area will have 1 window and the step size is 3% (0.03).
+
+We can change that and make tarrArrL to use 60% of the screen for the master area with 2 windows at the most in on it (not 1 as before) by setting the parameters to `{2.0f, 0.6f, 0.03f}`. The output will be:
+
+    normal: notModL
+    .-------------+-----.
+    |      1      |  3  |        1: Master Window
+    |             +-----+        2: 1st Slave Window
+    |-------------+  4  |        3: 2nd Slave Window
+    |      2      +-----+        4: 3rd Slave Window
+    |             |  5  |        5: 4th Slave Window
+    '--------- ---------'
 
 
 
