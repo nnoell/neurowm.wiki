@@ -31,14 +31,14 @@ Because `tile` (and all layouts defined there) is actually not a *layout*, it is
 
 Don't panic! it is easier than you think :P. Basically, a layoutConf struct has only **9 fields**, forget about the "*Func" and "as" fields for now (2nd, 3rd, 4th, 5th and 9th), we will see that later. The type of the other fields is very simple (`unsigned int`, `Bool`, `char *` and `float [4]`) and the description of them is as follow:
 
-  - `name`: this is the name of the layout, it can be set using a string literal, variable or macro.
-  - `region`: this is the region where the layout will arrange the windows, it is an array of 4 floats because the values must be a percentage of the screen (X, Y, Width and Height).
-  - `mod`: this is used to specify the modification of the arrange algorithm, there are 4 mods available and they can be combined with the bitwise or operator (`|`). The 4 mods are:
+  - name: this is the name of the layout, it can be set using a string literal, variable or macro.
+  - region: this is the region where the layout will arrange the windows, it is an array of 4 floats because the values must be a percentage of the screen (X, Y, Width and Height).
+  - mod: this is used to specify the modification of the arrange algorithm, there are 4 mods available and they can be combined with the bitwise or operator (`|`). The 4 mods are:
      - `notModL`: will not apply any modification to the arrange algorithm.
      - `mirrModL`: will swap X axis with Y axis
      - `reflXModL`: will reflect the layout horizontally
      - `reflYmodL`: will reflect the layout vertically
-  - `followMouse`: if `True`, windows will gain focus when the mouse is over them. If `False`, windows will only gain focus if you click on them. It might be useful to set it to `False` for float layouts as it might be annoying to lose the focus when moving the pointer.
+  - followMouse: if `True`, windows will gain focus when the mouse is over them. If `False`, windows will only gain focus if you left click on them. It might be useful to set it to `False` for float layouts as it might be annoying to lose the focus when moving the pointer.
 
 
 Let's see an example by creating `tile`, `mirr` and `grid` pointers:
@@ -80,8 +80,65 @@ Let's see an example by creating `tile`, `mirr` and `grid` pointers:
         return neurowm( &myWMConfig );
     }
 
-We have added our array of pointers (called `myLayoutSet`) to our 3 Workspace structs. That means all workspaces will have the same set of layouts. As said before, you can create a different set of layouts for each workspace as **layouts** and **togLayouts** fields are in a workspace level.
+We have added our array of pointers (called `myLayoutSet`) to our 3 Workspace structs. That means all workspaces will have the same set of layouts. As said before, you can create a different set of layouts for each workspace as **layouts** and **togLayouts** fields are workspace level.
 
-As you can see, the `tile` configuration is called "Tile" and uses all screen space because the region starts at the position X=0.0, Y=0.0 and has 100% width (1.0) and 100% height (1.0). It does not apply any layout modifier because the mod field is set to `notModL` and all windows will gain focus when the pointer is over them because followMouse field is set to `True`.
+Regarding the layout configuration, you can see that `tile` structure has name set to "Tile" and uses all screen space because the region starts at the position X=0.0, Y=0.0 and has 100% width (1.0) and 100% height (1.0). It does not apply any layout modifier because the mod field is set to `notModL` and all windows will gain focus when the pointer is over them because followMouse field is set to `True`.
 
-TODO...
+This will compile without errors because `tallArrL`, `gridArrL`, `allBorderColorC`, `smartBorderWidthC` and `alwaysBorderGapC` pointers are declared in **neuro/Layout.h**.
+
+At the moment we only know how to change a few options for a layout, but we do not know how to change the arrange algorithm! which is the most important thing. The second field of LayoutConf struct (called `arrangeFunc`) is used to tell *neurowm* what arrange algorithm it must use to arrange the windows. If you check the type of the field, you can see that it is `ArrangeF` and its declaration lives in neuro/general.h:
+
+    typedef Arrange *(*ArrangeF)(Arrange *);
+
+> Great!, what the hell is that?
+
+This is a **function pointer**. In this case, it is a function pointer that takes one parameter which is a pointer to a struct called `Arrange` and returns another pointer to a struct called `Arrange`. That means you can set `arrangeFunc` field from LayoutConf struct to any function that takes 1 parameter of type `Arrange *` and also returns a value of type `Arrange *`.
+
+*neurowm* has already 4 functions that matches this signature, they are declared in **neuro/layout.h** and each one of them has a specific arrange algorithm:
+
+    Arrange *tallArrL( Arrange *a );
+    Arrange *gridArrL( Arrange *a );
+    Arrange *fullArrL( Arrange *a );
+    Arrange *floatArrL( Arrange *a );
+
+And here is a description of them:
+
+`tallArrL`: this is the common tiling algorithm, it keeps the master window to one side of the screen and stack the rest in the other side, like that
+
+    .---------+---------.
+    |         |    2    |        1: Master Window
+    |         +---------+        2: 1st Slave Window
+    |   1     |    3    |        3: 2nd Slave Window
+    |         +---------+        4: 3rd Slave Window
+    |         |    4    |
+    '---------+---------'
+
+`gridArrL`: this is a grid algorithm, it tries to keep the same number of rows and columns:
+
+    .---------+---------.
+    |    1    |    2    |        1: Master Window
+    |         |         |        2: 1st Slave Window
+    +---------+---------+        3: 2nd Slave Window
+    |    3    |    4    |        4: 3rd Slave Window
+    |         |         |
+    '---------+---------'
+
+`fullArrL`: this will make all windows as big as the layout region. The focused window will be on top of the stacking order:
+
+    .-------------------.
+    |                   |        1: Master Window (bottom of the stack)
+    |                   |        2: 1st Slave Window
+    |         4         |        3: 2nd Slave Window
+    |                   |        4: 3rd Slave Window (top of the stack)
+    |                   |
+    '-------------------'
+
+`floatArrL`: this will not arrange the windows, they will be mapped using the default size and position:
+
+    .-------------------.
+    |   .-----.         |        1: Master Window
+    |   |  2  |-----.   |        2: 1st Slave Window
+    |   '-----'     |   |
+    |     |    1    |   |        
+    |     '---------'   |
+    '-------------------'
