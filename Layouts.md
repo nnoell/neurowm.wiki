@@ -229,8 +229,38 @@ We can change that and make tarrArrL to use 60% of the screen for the master are
     |             |  5  |        5: 4th Slave Window
     '--------- ---------'
 
-It is very important to set these 3 parameters if we are using `tallArrL` algorithm, otherwise the parameters will be set to an undefined value or 0 if we defined a static structure.
+It is very important to set these 3 parameters if we are using `tallArrL` algorithm, otherwise the parameters will be set to an undefined value or 0 if we defined a static structure. Also, you might want to have a look at the [[Advanced]] configuration page if you want to create your own arrange algorithms.
+
+The last thing to explain is the 3 border fields from LayoutConf struct: **borderColorFunc**, **borderWidthFunc** and **borderGapFunc**. These fields are not really important as they only change the appearance of the layout borders, however, some users might find this useful because you can make the borders to behave dynamically :)
+
+As in arrangeFunc field, the type of these 3 fields is a function pointer that change the border colour, width and gap of the current layout. You can create your own functions (see [[Advanced]] section), however, there are already 3 common functions for each field that match each field's signature declared in **neuro/client.h**:
+
+    //Border Color
+    Color onlyCurrBorderColorC( const CliPtr c );
+    Color allBorderColorC( const CliPtr c );
+    Color noBorderColorC( const CliPtr c );
+
+    //Border Width
+    int alwaysBorderWidthC( const CliPtr c );
+    int smartBorderWidthC( const CliPtr c );
+    int onlyCurrBorderWidthC( const CliPtr c );
+
+    //Border Gap
+    int alwaysBorderGapC( const CliPtr c );
+    int smartBorderGapC( const CliPtr c );
+    int onlyCurrBorderGapC( const CliPtr c );
 
 
+And here is the description of what they do:
 
-TODO...
+ - onlyCurrBorderColorC: this will only use **normBorderColor** defined in the main WMConfig struct for the focused window. The rest of them will have the default border colour, which is specified in **normBorderColor** field of the main structure.
+ - allBorderColorC: all windows will use all 4 colours defined in WMConfig structure, the colour changes depending on the state of the window.
+ - noBorderColorC: all windows will use the default colour (**normBorderColor**) from the main configuration structure.
+
+ - alwaysBorderWidthC: all windows will have their border with set to the default value (**borderWidth**) from the main configuration structure.
+ - smartBorderWidthC: if the window is as big as the layout region or is in fullscreen mode, the border width will be 0. Otherwise the the border width will be set the default size.
+ - onlyCurrBorderWidthC: only the current window will have the border width set to the default value. The rest of them will have it set to 0;
+
+ - alwaysBorderGapC: same as *alwaysBorderWidthC* but using border gap instead of border width.
+ - smartBorderGapC: same as *smartBorderWidthC* but using border gap instead of border width.
+ - onlyCurrBorderGapC: same as *onlyCurrBorderWidthC* but using border gap instead of border width.
