@@ -142,7 +142,7 @@ This is a **function pointer**. In this case, it is a function pointer that take
 
     normal: notModL
     .-------------------.
-    |                   |        1: Master Window (bottom of the stack, cannot see)
+    |                   |        1: Master Window (bottom of the stack)
     |                   |        2: 1st Slave Window (top of the stack)
     |         2         |
     |                   |
