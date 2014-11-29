@@ -121,19 +121,19 @@ This is a **function pointer**. In this case, it is a function pointer that take
 
     normal: notModL
     .---------+---------.
-    |    1    |    2    |        1: Master Window
+    |    4    |    2    |        1: Master Window
     |         |         |        2: 1st Slave Window
     +---------+---------+        3: 2nd Slave Window
-    |    3    |    4    |        4: 3rd Slave Window
+    |    3    |    1    |        4: 3rd Slave Window
     |         |         |
     '---------+---------'
 
     mirror: mirrModL         reflect X: reflXModL     reflect Y: reflYModL
     .---------+---------.    .---------+---------.    .---------+---------.
-    |    1    |    3    |    |    2    |    1    |    |    3    |    4    |
+    |    4    |    3    |    |    2    |    4    |    |    3    |    1    |
     |         |         |    |         |         |    |         |         |
     +---------+---------+    +---------+---------+    +---------+---------+
-    |    2    |    4    |    |    4    |    3    |    |    1    |    2    |
+    |    2    |    1    |    |    1    |    3    |    |    4    |    2    |
     |         |         |    |         |         |    |         |         |
     '---------+---------'    '---------+---------'    '---------+---------'
 
