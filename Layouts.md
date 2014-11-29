@@ -97,7 +97,7 @@ This is a **function pointer**. In this case, it is a function pointer that take
     Arrange *floatArrL( Arrange *a );
 
 
-**tallArrL**: this is the common tiling algorithm, it keeps the master window to one side of the screen and stack the rest in the other side, like that
+**tallArrL**: this is the common tiling algorithm, it keeps the master window to one side of the screen and stack the rest of them in the other side, like that:
 
     normal: notModL
     .---------+---------.
