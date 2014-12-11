@@ -109,4 +109,48 @@ That said, let's go back to our rule set example and create our 3 pointers to `s
 The first rule (*rule00*) will make all windows of class `Firefox` to be mapped on workspace 1 and *neurowm* will automatically move to that workspace because the last field is set to `True`. On the other hand, rule02 will make all windows of class `MPlayer` to be free in the center of the screen with the default size because *freeLocFunc* field is set to `centerFreeR` function pointer (which is declared in neuro/rule.h). Also it will mapped on the current workspace because the second last field is set to `currWSR`. Finally, the last rule (*rule02*) will make all windows whose title is "Buddy List" and has "Pidgin" as class name fixed on the left side of the screen because *fixPos* is set to `leftFixedR`. The size of the
 fixed window will be 20% because *fixSize* field is set to `0.2` and it will be mapped on the workspace number 4.
 
-TODO...
+Finally, in order to finish this section, here is the full example with what we have configured so far. You can compile it as everything is defined/declared:
+
+    #include <neuro/neurowm.h>
+
+    #define myCustomColor "#ffffff"
+    #define myBorderWidth 1
+
+    static const LayoutConf tile[] = { { "Tile",  tallArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, notModL,   True,        {1.0f, 0.5f, 0.03f} } };
+    static const LayoutConf mirr[] = { { "Mirr",  tallArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, mirrModL,  True,        {1.0f, 0.5f, 0.03f} } };
+    static const LayoutConf grid[] = { { "Grid",  gridArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, notModL,   True,        {}                  } };
+
+    static const LayoutConf *myLayoutSet[] = { tile, mirr, grid, NULL };
+
+    static const Workspace ws0[] = { { "Term", {16,0,0,0}, myLayoutSet, defTogLayoutSet } };
+    static const Workspace ws1[] = { { "Web",  {0,0,0,0},  myLayoutSet, defTogLayoutSet } };
+    static const Workspace ws2[] = { { "Dev",  {16,0,0,0}, myLayoutSet, defTogLayoutSet } };
+
+    static const Workspace *myWorkspaceSet[] = { ws0, ws1, ws2, NULL };
+
+    static const Rule rule00[] = { { "Firefox", NULL, NULL,         False,      notFreeR,    notFixedR,  0.0f,    1,       True  } };
+    static const Rule rule01[] = { { "MPlayer", NULL, NULL,         False,      centerFreeR, notFixedR,  0.0f,    currWSR, False } };
+    static const Rule rule02[] = { { "Pidgin",  NULL, "Buddy List", False,      notFreeR,    leftFixedR, 0.2f,    4,       False } };
+
+    static const Rule *myRuleSet[] = { rule00, rule01, rule02, NULL };
+
+    static const myWMConfig = {
+        myNormBorderColor,
+        defCurrBorderColor,
+        defPrevBorderColor,
+        defFreeBorderColor,
+        myBorderWidth,
+        defBorderGap,
+        myWorkspaceSet,
+        myRuleSet,
+        defDzenPanelSet,
+        defKeys,
+        defButtons,
+        defStartUpHook,
+        defEndUpHook
+    }
+
+    int main() {
+        return neurowm( &myWMConfig );
+    }
+
