@@ -60,4 +60,53 @@ Yes, the first 3 fields are used to *specify* the set of windows by setting one 
  - **workspace**: deffault workspace index where the window is mapped (`0`, `1`, `2`, ... ). Set to `currWSR` if you want the window to be maped in the current workspace.
  - goWorkspace: if `True`, *neurowm* will automatically move to the specified workspace when the window is mapped.
 
+As said before **Fixed windows** are a new and unique feature in *neurowm*. Basically, a fixed window is a tiled windows that does not follow any tiling arrange algorithm. A window can only be fixed at the **top**, **bottom**, **left** or **right hand side** of the screen with a specific size. Here are several examples of a fixed window for the `tallArrL` algorithm with size equal to *33%* and *66%*:
+
+    upFixed 0.33 (33%)       upFixed 0.66 (66%)
+    .-------------------.    .-------------------.
+    |       FIXED       |    |                   |
+    +---------+---------+    |       FIXED       |
+    |         |    2    |    |                   |
+    |    1    +---------+    +---------+---------+
+    |         |    3    |    |    1    |    2    |
+    '---------+---------'    '---------+---------'
+
+    downFixed 0.33 (33%)     downFixed 0.66 (66%)
+    .---------+---------.    .---------+---------.
+    |         |    2    |    |    1    |    2    |
+    |    1    +---------+    +---------+---------+
+    |         |    3    |    |                   |
+    +---------+---------+    |       FIXED       |
+    |       FIXED       |    |                   |
+    '---------+---------'    '-------------------'
+
+    leftFixed 0.33 (33%)     leftFixed 0.66 (66%)
+    .------+-----+------.    .-----------+---+---.
+    |   F  |     |  2   |    |     F     |   | 2 |
+    |   I  |     +------+    |     I     |   +---+
+    |   X  |  1  |  3   |    |     X     | 1 | 3 |
+    |   E  |     +------+    |     E     |   +---+
+    |   D  |     |  4   |    |     D     |   | 4 |
+    '------+-----+------'    '-----------+---+---'
+
+    rightFixed 0.33 (33%)    rightFixed 0.66 (66%)
+    .------+-----+------.    .---+---+---+---+---.
+    |      |  2  |  F   |    |   | 2 |     F     |
+    |      +-----+  I   |    |   +---+     I     +
+    |   1  |  3  |  X   |    | 1 | 3 |     X     |
+    |      +-----+  E   |    |   +---+     E     +
+    |      |  4  |  D   |    |   | 4 |     D     |
+    '------+-----+------'    '-----------+---+---'
+
+
+That said, let's go back to our rule set example and create our 3 pointers to `struct Rule` to see how the whole thing works:
+
+    //RULES                          ClASS      NAME  TITLE         FULLSCREEN  FREE         FIXED       FIXSIZE  WS       FOLLOW
+    static const Rule rule00[] = { { "Firefox", NULL, NULL,         False,      notFreeR,    notFixedR,  0.0f,    1,       True  } };
+    static const Rule rule01[] = { { "MPlayer", NULL, NULL,         False,      centerFreeR, notFixedR,  0.0f,    currWSR, False } };
+    static const Rule rule02[] = { { "Pidgin",  NULL, "Buddy List", False,      notFreeR,    leftFixedR, 0.2f,    4,       False } };
+
+The first rule (*rule00*) will make all windows of class `Firefox` to be mapped on workspace 1 and *neurowm* will automatically move to that workspace because the last field is set to `True`. On the other hand, rule02 will make all windows of class `MPlayer` to be free in the center of the screen with the default size because *freeLocFunc* field is set to `centerFreeR` function pointer (which is declared in neuro/rule.h). Also it will mapped on the current workspace because the second last field is set to `currWSR`. Finally, the last rule (*rule02*) will make all windows whose title is "Buddy List" and has "Pidgin" as class name fixed on the left side of the screen because *fixPos* is set to `leftFixedR`. The size of the
+fixed window will be 20% because *fixSize* field is set to `0.2` and it will be mapped on the workspace number 4.
+
 TODO...
