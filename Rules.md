@@ -76,7 +76,7 @@ As said before **Fixed windows** are a new and unique feature in *neurowm*. Basi
     |         |    3    |    |                   |
     +---------+---------+    |       FIXED       |
     |       FIXED       |    |                   |
-    '---------+---------'    '-------------------'
+    '-------------------'    '-------------------'
 
     leftFixed 0.33 (33%)     leftFixed 0.66 (66%)
     .------+-----+------.    .-----------+---+---.
@@ -88,13 +88,13 @@ As said before **Fixed windows** are a new and unique feature in *neurowm*. Basi
     '------+-----+------'    '-----------+---+---'
 
     rightFixed 0.33 (33%)    rightFixed 0.66 (66%)
-    .------+-----+------.    .---+---+---+---+---.
+    .------+-----+------.    .---+---+-----------.
     |      |  2  |  F   |    |   | 2 |     F     |
-    |      +-----+  I   |    |   +---+     I     +
+    |      +-----+  I   |    |   +---+     I     |
     |   1  |  3  |  X   |    | 1 | 3 |     X     |
-    |      +-----+  E   |    |   +---+     E     +
+    |      +-----+  E   |    |   +---+     E     |
     |      |  4  |  D   |    |   | 4 |     D     |
-    '------+-----+------'    '-----------+---+---'
+    '------+-----+------'    '---+---+-----------'
 
 
 That said, let's go back to our rule set example and create our 3 pointers to `struct Rule` to see how the whole thing works:
