@@ -37,9 +37,7 @@ In the previous example, we have created an array of 3 rule pointers. We can add
         const Bool goWorkspace;
     };
 
-> Mmmm, there are a lot of fields in there!
-
-Yes, the first 3 fields are used to *specify* the set of windows by setting one (or more) of the 3 properties whereas the rest of them are used to change the *behavior* of them. If you do not want to use a specific property, you must set it to `NULL`. Here is the description of each field:
+The first 3 fields are used to *specify* the set of windows by setting one (or more) of the 3 properties whereas the rest of them are used to change the *behavior* of them. If you do not want to use a specific property, you must set it to `NULL`. Here is the description of each field:
 
  - **class**: string used to set the *application class* property from WM_CLASS.
  - **name**: string used to set the *application name** property from WM_CLASS.
