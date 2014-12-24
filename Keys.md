@@ -23,11 +23,11 @@ As you can see, the structure has only 4 fields and their descriptions are state
  - **mod**: this is the mod-key code (in xlib format), you can use several codes by joining them with the bitwise or operator (`|`). Some examples are: `Mod1Mask`, `Mod1Mask|ShiftMask`, `Mod4Mask`...
  - **keySym**: this is the key symbol (in xlib format). Some example are: `XK_Return`, `XK_c`, `XK_j`, `XK_space`...
  - **handler**: this is a pointer to the function that will be called when the associated key combination is detected.
- - **arg**: this is the parameter of the handled function. Do not worry too much about its type (`union Arg`) for now as we will explain it later.
+ - **arg**: this is the parameter of the handled function. If you look at the declaration of the *handler* type, you will see that it is a function pointer that takes only one parameter. That means all handlers can only have on parameter, if you want to create your own handler with more parameters, you must use a pointer to a struct with as many field as parameters you want. Its type is an union (`union Arg`).
 
 That said, we can now understand an example with the definition of the 4 *key??* pointers:
 
-	//COMMANDS
+    //COMMANDS
     static const char* termcmd[]  = { "/usr/bin/xterm", NULL };
 
     //KEY                          MOD                 KEY        FUNC           ARGS
@@ -36,6 +36,11 @@ That said, we can now understand an example with the definition of the 4 *key??*
     static const Key key02[] = { { Mod1Mask,           XK_j,      moveCliUpN,    {NULL}            } };
     static const Key key03[] = { { Mod1Mask,           XK_space,  changeLayoutN, {.i = 1}          } };
 
+See? `key00` has a function pointer called `spawnN`, which takes a command as a parameter and executes it using *fork* and *execvp*. In this case, the parameter is an array of strings containing the path of the command to be executed followed by its parameters. `termcmd` is that array and it is defined before the keys. You can see there that its value is `"/usr/bin/xterm"` and `NULL` because we do not want to launch xterm with any parameters. Again, it is very important to end the array with `NULL` so that *neurowm* know the size of it. If you want to launch xterm with some parameters (say `-name terminal`) we must create the array like that:
+
+    static const char* termcmd[]  = { "/usr/bin/xterm", "-name", "terminal", NULL };
+
+The other 3 keys are easier to understand: `key01` kills the current client because the handler is `killCliN`, `key02` moves the focus to the upper level of the stack because the handler is `moveCliUpN` and `key03` changes the layout because the handler is `changeLayoutN`. The parameter is `1` because we want to use the next layout, `-1` will use the previous layout, `2` will use the next layout of the next layout and so on.
 
 TODO...
 
