@@ -1,4 +1,4 @@
-Rules are used to change the default behaviour for the windows. In *neurowm*, you can reference a window or a set of windows by specifying one of both *WM_CLASS* property members (**application name** and **application class**) or by specifying *WM_NAME* property which is the **title** of the window. Bear in mind that you can do any possible combination with these 3 properties to reference a set of windows as *neuromw* will use the *and* operator (`&&`) to combine them.
+Rules are used to change the default behaviour for the windows. In *neurowm*, you can reference a window or a set of windows by specifying one or both *WM_CLASS* property members (**application name** and **application class**) or by specifying *WM_NAME* property which is the **title** of the window. Bear in mind that you can do any possible combination with these 3 properties to reference a set of windows as *neuromw* will use the *and* operator (`&&`) to combine them.
 
 If you do not know the name of these 3 properties for a particular window, you can use the `xprop` command to display them. For example, in order to get the title of an xterm window, you can do:
 
