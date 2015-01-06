@@ -42,6 +42,43 @@ See? `key00` has a function pointer called `spawnN`, which takes a command as a 
 
 The other 3 keys are easier to understand: `key01` kills the current client because the handler is `killCliN`, `key02` moves the focus to the upper level of the stack because the handler is `moveCliUpN` and `key03` changes the layout because the handler is `changeLayoutN`. The parameter is `1` because we want to use the next layout, `-1` will use the previous layout, `2` will use the next layout of the next layout and so on.
 
+Now, the big question: where is the list of all handler names? it is in the source code!
+
+Since the name of these functions have changed quite frequently in the newer versions, the best place to look for them is in **neuro/neurowm.h** file. The list I am going to use for the explanation might be outdated but at least it will help you to understand the basic idea, I will try to update this as soon as I make a change though.
+
+    void spawnN( Arg arg );
+    void quitN();
+    void reloadN();
+    void moveCliUpN();
+    void moveCliDownN();
+    void moveCliPrevN();
+    void moveCliMasterN();
+    void swapCliUpN();
+    void swapCliDownN();
+    void swapCliPrevN();
+    void swapCliMasterN();
+    void killCliN();
+    void changeLayoutN( Arg arg );
+    void resetLayoutN();
+    void increaseMasterN();
+    void resizeMasterN( Arg arg );
+    void changeToWorkspaceN( Arg arg );
+    void changeToPrevWorkspaceN();
+    void changeToNextWorkspaceN();
+    void changeToLastWorkspaceN();
+    void toggleFreeCliN( Arg arg );
+    void freeCliN( Arg arg );
+    void toggleFullScreenN();
+    void toggleFreePtrCliN( Arg arg );
+    void toggleFullScreenPtrCliN();
+    void toggleLayoutModN( Arg arg );
+    void toggleLayoutN( Arg arg );
+    void moveCliToWorkspaceN( Arg arg );
+    void moveCliToWorkspaceAndFollowN( Arg arg );
+    void toggleNSPN( Arg arg );
+
+Notice that all functions return `void` and take one variable of type `Arg` as parameter, this is because they must match the signature `GeneralF` from the `struct Key` described before. Another cool thing about having a source configuration file is that you can create your own functions and they will be launched by *neurowm* when their associated key combination is captured, feel free to have a look at the [[Advanced]] section to achieve that.
+
 TODO...
 
 
