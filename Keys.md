@@ -171,7 +171,7 @@ Notice that all functions return void and take one variable of type Arg as param
 
     static const Key key00[] = { { Mod4Mask|ShiftMask, XK_Tab, changeToLastWorkspaceN, {NULL} } };
 
-**toggleFreeCliN**: toggles the current client into free/tiled mode. Its parameter is a function pointer (field `.ff` of `Arg`) that will tell *neurowm* where to place the client when it is in free mode (see Rules for a list of available functions or Advanced for creating your own function):
+**toggleFreeCliN**: toggles the current client into free/tiled mode. Its parameter is a function pointer (field `.ff` of `Arg`) that will tell *neurowm* where to place the client when it is in free mode (see [[Rules]] for a list of available functions or [[Advanced]] for creating your own function):
 
     static const Key key00[] = { { Mod4Mask, XK_t, toggleFreeCliN, {.ff = defFreeR } } };
 
