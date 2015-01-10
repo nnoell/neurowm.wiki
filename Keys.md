@@ -77,11 +77,160 @@ Since the name of these functions have changed quite frequently in the newer ver
     void moveCliToWorkspaceAndFollowN( Arg arg );
     void toggleNSPN( Arg arg );
 
-Notice that all functions return `void` and take one variable of type `Arg` as parameter, this is because they must match the signature `GeneralF` from the `struct Key` described before. Another cool thing about having a source configuration file is that you can create your own functions and they will be launched by *neurowm* when their associated key combination is captured, feel free to have a look at the [[Advanced]] section to achieve that.
+Notice that all functions return void and take one variable of type Arg as parameter, this is because they must match the signature GeneralF from the struct Key described before. Here is the description of each one of them:
 
-TODO...
+**spawnN**: launches an external application. It forks and run a `char**` command with `execvp` and the command must be NULL terminated. We must use `.com` field from `union Arg` to tell *neurowm* that the parameter is a `char**`, here is an example:
 
+    static const char* termcmd[]  = { "/usr/bin/urxvtc", NULL };
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_Return, spawnN, {.com = termcmd} } };
 
+**quitN**: exits *neurowm* returning `EXIT_SUCCESS`. It does not require any parameter so basically we just need to set `Arg` to null:
 
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_q, quitN, {NULL} } };
 
+**reloadN**: recompiles ~/.neurowm/neurowm.c and reloads *neurowm* with the new configuration without restarting X:
 
+    static const Key key00[] = { { Mod4Mask, XK_q, reloadN, {NULL} } };
+
+**moveCliUpN**: moves focus to the next client (goes one stack level up):
+
+    static const Key key00[] = { { Mod4Mask, XK_j, moveCliUpN, {NULL} } };
+
+**moveCliDownN**: moves focus to the previous client (goes on stack level down):
+
+    static const Key key00[] = { { Mod4Mask, XK_k, moveCliDownN, {NULL} } };
+
+**moveCliPrevN**: moves focus to the previous selected client:
+
+    static const Key key00[] = { { Mod4Mask, XK_Tab, moveCliPrevN, {NULL} } };
+
+**moveCliMasterN**: moves focus to the master client:
+
+    static const Key key00[] = { { Mod4Mask, XK_m, moveCliMasterN, {NULL} } };
+
+**swapCliUpN**: swaps the current client with the next client:
+
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_j, swapCliUpN, {NULL} } };
+
+**swapCliDownN**: swaps the current client with the previous client:
+
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_k, swapCliDownN, {NULL} } };
+
+**swapCliPrevN**: swaps the current client with the previous selected client:
+
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_p, swapCliPrevN, {NULL} } };
+
+**swapCliMasterN**: swaps the current client with the master client:
+
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_m, swapCliMasterN, {NULL} } };
+
+**killCliN**: closes the current client:
+
+    static const Key key00[] = { { Mod4Mask, XK_c, killCliN, {NULL} } };
+
+**changeLayoutN**: changes the arrange algorithm (layout) of the current workspace. The parameter for that function must be an `int` (field `.i` of `Arg`) representing the number of layouts to be jumped, for instance: `1` will jump to the next layout, `-1` will jump to the previous layout, `2` will jump two layouts and so on. In most cases, this parameter is always `1`:
+
+    static const Key key00[] = { { Mod4Mask, XK_space, changeLayoutN, {.i = 1} } };
+
+**resetLayoutN**: resets the layout to its default values:
+
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_space, resetLayoutN, {NULL} } };
+
+**increaseMasterN**: increases (or reduces if the parameter is negative) the number of clients in the master area. Its parameter must be an `int` (field `.i` of `Arg`) representing the number of clients to be increased or reduced:
+
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_comma,  increaseMasterN, {.i =  1} } };
+    static const Key key01[] = { { Mod4Mask|ShiftMask, XK_period, increaseMasterN, {.i = -1} } };
+
+**resizeMasterN**: increases (or reduces if the parameter is negative) the area of the master area. Its parameter must be an `int` (field `.i` of `Arg`) representing the number of steps to be increased or reduced:
+
+    static const Key key00[] = { { Mod4Mask, XK_l, resizeMasterN, {.i =  1} } };
+    static const Key key01[] = { { Mod4Mask, XK_h, resizeMasterN, {.i = -1} } };
+
+**changeToWorkspaceN**: switches to a specific workspace. Its parameter must be an `int` (field `.i` of `Arg`) representing the index of the workspace to be switched.
+
+    static const Key key00[] = { { Mod4Mask, XK_1, changeToWorkspaceN, {.i = 0} } };
+    static const Key key01[] = { { Mod4Mask, XK_2, changeToWorkspaceN, {.i = 1} } };
+    static const Key key02[] = { { Mod4Mask, XK_3, changeToWorkspaceN, {.i = 2} } };
+    static const Key key03[] = { { Mod4Mask, XK_4, changeToWorkspaceN, {.i = 3} } };
+    static const Key key04[] = { { Mod4Mask, XK_5, changeToWorkspaceN, {.i = 4} } };
+    static const Key key05[] = { { Mod4Mask, XK_6, changeToWorkspaceN, {.i = 5} } };
+    static const Key key06[] = { { Mod4Mask, XK_7, changeToWorkspaceN, {.i = 6} } };
+    static const Key key07[] = { { Mod4Mask, XK_8, changeToWorkspaceN, {.i = 7} } };
+    static const Key key08[] = { { Mod4Mask, XK_9, changeToWorkspaceN, {.i = 8} } };
+    static const Key key09[] = { { Mod4Mask, XK_0, changeToWorkspaceN, {.i = 9} } };
+
+**changeToPrevWorkspaceN**: switches to the previous workspace:
+
+    static const Key key00[] = { { ControlMask|Mod1Mask, XK_Left, changeToPrevWorkspaceN, {NULL} } };
+
+**changeToNextWorkspaceN**: switches to the next workspace:
+
+    static const Key key00[] = { { ControlMask|Mod1Mask, XK_Right, changeToNextWorkspaceN, {NULL} } };
+
+**changeToLastWorkspaceN**: switches to the previous selected (last) workspace:
+
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_Tab, changeToLastWorkspaceN, {NULL} } };
+
+**toggleFreeCliN**: toggles the current client into free/tiled mode. Its parameter is a function pointer (field `.ff` of `Arg`) that will tell *neurowm* where to place the client when it is in free mode (see Rules for a list of available functions or Advanced for creating your own function):
+
+    static const Key key00[] = { { Mod4Mask, XK_t, toggleFreeCliN, {.ff = defFreeR } } };
+
+**freeCliN**: same as *toggleFreeCliN* but if the client is in free mode it will not do anything:
+
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_t, freeCliN, {.ff = bigCenterFreeR} } };
+
+**toggleFullScreenN**: toggles the current client into full-screen/normal:
+
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_f, toggleFullScreenN, {NULL} } };
+
+**toggleFreePtrCliN**: same as *toggleFreeCliN* but for the window that is under the X pointer (useful if it is binded to the mouse):
+
+    static const Key key00[] = { { Mod4Mask, XK_t, toggleFreePtrCliN, {.ff = defFreeR } } };
+
+**toggleFullScreenPtrCliN**: same as *toggleFullScreenN* but for the window that is under the X pointer (useful if it is binded to the mouse):
+
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_f, toggleFullScreenPtrCliN, {NULL} } };
+
+**toggleLayoutModN**: toggles a specific layout modifier to the current layout. Its argument must be an `unsigned int` (field `.ui` of `Arg`) with the modifier to be applied:
+
+    static const Key key00[] = { { Mod4Mask, XK_z, toggleLayoutModN, {.ui = mirrModL} } };
+    static const Key key01[] = { { Mod4Mask, XK_x, toggleLayoutModN, {.ui = reflXModL} } };
+    static const Key key02[] = { { Mod4Mask, XK_y, toggleLayoutModN, {.ui = reflYModL} } };
+    static const Key key03[] = { { Mod4Mask, XK_m, toggleLayoutModN, {.ui = mirrModL|reflXModL|reflYModL} } };
+
+**toggleLayoutN**: toggles a specific layout from `togLayouts` array field. Its parameter must be an `int` (field `.i` of `Arg`) with the index of the layout in the `togLayouts` array.
+
+    static const Key key00[] = { { Mod4Mask, XK_f, toggleLayoutN, {.i =  0} } };
+
+**moveCliToWorkspaceN**: moves current client to a specific workspace. Its parameter must be an `int` (field`.i` of `Arg`) with the index of the destination workspace:
+
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_1, moveCliToWorkspaceN, {.i =  0} } };
+    static const Key key01[] = { { Mod4Mask|ShiftMask, XK_2, moveCliToWorkspaceN, {.i =  1} } };
+    static const Key key02[] = { { Mod4Mask|ShiftMask, XK_3, moveCliToWorkspaceN, {.i =  2} } };
+    static const Key key03[] = { { Mod4Mask|ShiftMask, XK_4, moveCliToWorkspaceN, {.i =  3} } };
+    static const Key key04[] = { { Mod4Mask|ShiftMask, XK_5, moveCliToWorkspaceN, {.i =  4} } };
+    static const Key key05[] = { { Mod4Mask|ShiftMask, XK_6, moveCliToWorkspaceN, {.i =  5} } };
+    static const Key key06[] = { { Mod4Mask|ShiftMask, XK_7, moveCliToWorkspaceN, {.i =  6} } };
+    static const Key key07[] = { { Mod4Mask|ShiftMask, XK_8, moveCliToWorkspaceN, {.i =  7} } };
+    static const Key key08[] = { { Mod4Mask|ShiftMask, XK_9, moveCliToWorkspaceN, {.i =  8} } };
+    static const Key key09[] = { { Mod4Mask|ShiftMask, XK_0, moveCliToWorkspaceN, {.i =  9} } };
+
+**moveCliToWorkspaceAndFollowN**: same as *moveCliToWorkspaceN* but it also changes the current workspace to the destination workspace:
+
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_1, moveCliToWorkspaceAndFollowN, {.i =  0} } };
+    static const Key key01[] = { { Mod4Mask|ShiftMask, XK_2, moveCliToWorkspaceAndFollowN, {.i =  1} } };
+    static const Key key02[] = { { Mod4Mask|ShiftMask, XK_3, moveCliToWorkspaceAndFollowN, {.i =  2} } };
+    static const Key key03[] = { { Mod4Mask|ShiftMask, XK_4, moveCliToWorkspaceAndFollowN, {.i =  3} } };
+    static const Key key04[] = { { Mod4Mask|ShiftMask, XK_5, moveCliToWorkspaceAndFollowN, {.i =  4} } };
+    static const Key key05[] = { { Mod4Mask|ShiftMask, XK_6, moveCliToWorkspaceAndFollowN, {.i =  5} } };
+    static const Key key06[] = { { Mod4Mask|ShiftMask, XK_7, moveCliToWorkspaceAndFollowN, {.i =  6} } };
+    static const Key key07[] = { { Mod4Mask|ShiftMask, XK_8, moveCliToWorkspaceAndFollowN, {.i =  7} } };
+    static const Key key08[] = { { Mod4Mask|ShiftMask, XK_9, moveCliToWorkspaceAndFollowN, {.i =  8} } };
+    static const Key key09[] = { { Mod4Mask|ShiftMask, XK_0, moveCliToWorkspaceAndFollowN, {.i =  9} } };
+
+**toggleNSPN**: toggles the scratchpad client. Its parameter must be a `char **` (field `.com` of `Arg`) with the command that launches the scratchpad client:
+
+    static const char* nspcmd[] = { "/usr/bin/urxvtc", "-name", WM_SCRATCHPAD_NAME, NULL };
+    static const Key key00[] = { { myModMask, XK_grave, toggleNSPN, {.com = nspcmd} } };
+
+Finally, the advantage of having a source configuration file is that you can create your own functions and they will be launched by *neurowm* when their associated key combination is captured, feel free to have a look at the [[Advanced]] section to achieve that.
