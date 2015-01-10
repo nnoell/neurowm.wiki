@@ -4,7 +4,7 @@ When you execute *neurowm*, the process will try to find and run an executable c
 
     $ neurowm --recompile
 
-If you are using **neurowm** for the first time, you must create that **neurowm.c** source file with the definition of a **main function** that loads the window manager. neurowm modules are instaled in **/usr/include/neuro**, so, in order to use them, you need to add an **include directive** at the top of your neurowm.c with the path of the **main neurowm module** (this module contains all neurowm modules), like that:
+If you are using **neurowm** for the first time, you must create that **neurowm.c** source file with the definition of a **main function** that loads the window manager. neurowm modules are installed in **/usr/include/neuro**, so, in order to use them, you need to add an **include directive** at the top of your neurowm.c with the path of the **main neurowm module** (this module contains all neurowm modules), like that:
 
     #include <neuro/neurowm.h>
 
