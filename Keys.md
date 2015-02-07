@@ -33,14 +33,14 @@ That said, we can now understand an example with the definition of the 4 *key??*
     //KEY                          MOD                 KEY        FUNC           ARGS
     static const Key key00[] = { { Mod1Mask|ShiftMask, XK_Return, spawnN,        {.com = termcmd}  } };
     static const Key key01[] = { { Mod1Mask,           XK_c,      killCliN,      {NULL}            } };
-    static const Key key02[] = { { Mod1Mask,           XK_j,      moveCliUpN,    {NULL}            } };
+    static const Key key02[] = { { Mod1Mask,           XK_j,      moveFocusN,    {.sf = nextC}     } };
     static const Key key03[] = { { Mod1Mask,           XK_space,  changeLayoutN, {.i = 1}          } };
 
 See? `key00` has a function pointer called `spawnN`, which takes a command as a parameter and executes it using *fork* and *execvp*. In this case, the parameter is an array of strings containing the path of the command to be executed followed by its parameters. `termcmd` is that array and it is defined before the keys. You can see there that its value is `"/usr/bin/xterm"` and `NULL` because we do not want to launch xterm with any parameters. Again, it is very important to end the array with `NULL` so that *neurowm* know the size of it. If you want to launch xterm with some parameters (say `-name terminal`) we must create the array like that:
 
     static const char* termcmd[]  = { "/usr/bin/xterm", "-name", "terminal", NULL };
 
-The other 3 keys are easier to understand: `key01` kills the current client because the handler is `killCliN`, `key02` moves the focus to the upper level of the stack because the handler is `moveCliUpN` and `key03` changes the layout because the handler is `changeLayoutN`. The parameter is `1` because we want to use the next layout, `-1` will use the previous layout, `2` will use the next layout of the next layout and so on.
+The other 3 keys are easier to understand: `key01` kills the current client because the handler is `killCliN`, `key02` moves the focus to the next window because the handler is `moveFocusN` (with `nextC` as parameter) and `key03` changes the layout because the handler is `changeLayoutN`. The parameter is `1` because we want to use the next layout, `-1` will use the previous layout, `2` will use the next layout of the next layout and so on.
 
 Now, the big question: where is the list of all handler names? it is in the source code!
 
@@ -49,14 +49,8 @@ Since the name of these functions have changed quite frequently in the newer ver
     void spawnN( Arg arg );
     void quitN();
     void reloadN();
-    void moveCliUpN();
-    void moveCliDownN();
-    void moveCliPrevN();
-    void moveCliMasterN();
-    void swapCliUpN();
-    void swapCliDownN();
-    void swapCliPrevN();
-    void swapCliMasterN();
+    void moveFocusN();
+    void swapCliN();
     void killCliN();
     void changeLayoutN( Arg arg );
     void resetLayoutN();
@@ -92,37 +86,13 @@ Notice that all functions return void and take one variable of type Arg as param
 
     static const Key key00[] = { { Mod4Mask, XK_q, reloadN, {NULL} } };
 
-**moveCliUpN**: moves focus to the next client (goes one stack level up):
+**moveFocusN**: moves the focus to a specific window. Its parameter is a function pointer ( field `.sf` of `Arg`) and can be one of these values: `nextC`, `prevC`, `oldC`, `headC`, `lastC`, `upC`, `downC`, `leftC`, `rigthC` and `pointerC`.
 
-    static const Key key00[] = { { Mod4Mask, XK_j, moveCliUpN, {NULL} } };
+    static const Key key00[] = { { Mod4Mask, XK_j, moveFocusN, {.sf = nextC} } };
 
-**moveCliDownN**: moves focus to the previous client (goes on stack level down):
+**swapCliN**: swaps the current window with a specific window. It has the same parameter as *moveFocusN*:
 
-    static const Key key00[] = { { Mod4Mask, XK_k, moveCliDownN, {NULL} } };
-
-**moveCliPrevN**: moves focus to the previous selected client:
-
-    static const Key key00[] = { { Mod4Mask, XK_Tab, moveCliPrevN, {NULL} } };
-
-**moveCliMasterN**: moves focus to the master client:
-
-    static const Key key00[] = { { Mod4Mask, XK_m, moveCliMasterN, {NULL} } };
-
-**swapCliUpN**: swaps the current client with the next client:
-
-    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_j, swapCliUpN, {NULL} } };
-
-**swapCliDownN**: swaps the current client with the previous client:
-
-    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_k, swapCliDownN, {NULL} } };
-
-**swapCliPrevN**: swaps the current client with the previous selected client:
-
-    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_p, swapCliPrevN, {NULL} } };
-
-**swapCliMasterN**: swaps the current client with the master client:
-
-    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_m, swapCliMasterN, {NULL} } };
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_j, swapCliN, {.sf = nextC} } };
 
 **killCliN**: closes the current client:
 
