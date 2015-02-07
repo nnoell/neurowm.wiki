@@ -14,6 +14,14 @@ Keyboard
 - mod-shift-k: swap the focused window with the previous window
 - mod-shift-p: swap the focused window with the previous focused window
 - mod-shift-m: swap the focused window with the master window
+- mod-up: move focus to the above window
+- mod-down: move focus to the below window
+- mod-left: move focus to the left window
+- mod-right: move focus to the right window
+- mod-shift-up: swap the focused window with the above window
+- mod-shift-down: swap the focused window with the below window
+- mod-shift-left: swap the focused window with the left window
+- mod-shift-right: swap the focused window with the right window
 - mod-space: rotate through the available layout algorithms
 - mod-shift-space: reset the layouts on the current workspace to default
 - mod-t: toggle window into free/tiling mode
