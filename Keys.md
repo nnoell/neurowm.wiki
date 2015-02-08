@@ -70,6 +70,8 @@ Since the name of these functions have changed quite frequently in the newer ver
     void moveCliToWorkspaceN( Arg arg );
     void moveCliToWorkspaceAndFollowN( Arg arg );
     void toggleNSPN( Arg arg );
+    void minimizeCliN();
+    void restoreCliN();
 
 Notice that all functions return void and take one variable of type Arg as parameter, this is because they must match the signature GeneralF from the struct Key described before. Here is the description of each one of them:
 
@@ -203,4 +205,12 @@ Notice that all functions return void and take one variable of type Arg as param
     static const char* nspcmd[] = { "/usr/bin/urxvtc", "-name", WM_SCRATCHPAD_NAME, NULL };
     static const Key key00[] = { { myModMask, XK_grave, toggleNSPN, {.com = nspcmd} } };
 
-Finally, the advantage of having a source configuration file is that you can create your own functions and they will be launched by *neurowm* when their associated key combination is captured, feel free to have a look at the [[Advanced]] section to achieve that.
+**minimizeCliN**: minimizes the current window:
+
+    static const Key key00[] = { { myModMask, XK_n, minimizeCliN, {NULL} } };
+
+**restoreCliN**: restores the last minimized window:
+
+    static const Key key00[] = { { myModMask|ShiftMask, XK_n, restoreCliN, {NULL} } };
+
+Again, the advantage of having a source configuration file is that you can create your own functions and they will be launched by *neurowm* when their associated key combination is captured, feel free to have a look at the [[Advanced]] section to achieve that.
