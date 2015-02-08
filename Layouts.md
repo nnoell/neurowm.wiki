@@ -196,7 +196,7 @@ The output will be something like that:
     .-------------------.
     |         1         |        1: Master Window
     |                   |        2: 1st Slave Window
-    |-----+-------+-----|        3: 2nd Slave Window
+    +-----+-------+-----+        3: 2nd Slave Window
     |  4  |   3   |  2  |        4: 3rd Slave Window
     |     |       |     |
     '-----+-------+-----'
@@ -217,10 +217,10 @@ In the previous example, the *tile* pointer structure has these parameters set t
     .-------------+-----.
     |      1      |  3  |        1: Master Window
     |             +-----+        2: 1st Slave Window
-    |-------------+  4  |        3: 2nd Slave Window
+    +-------------+  4  |        3: 2nd Slave Window
     |      2      +-----+        4: 3rd Slave Window
     |             |  5  |        5: 4th Slave Window
-    '--------- ---------'
+    '-------------+-----'
 
 Note that it is very important to set these 3 parameters if we are using `tallArrL` algorithm, otherwise the parameters will be set to an undefined value or to 0 if we defined a `static` structure. You might want to have a look at the [[Advanced]] configuration page if you want to create your own arrange algorithms.
 
