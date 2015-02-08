@@ -22,6 +22,8 @@ Keyboard
 - mod-shift-down: swap the focused window with the below window
 - mod-shift-left: swap the focused window with the left window
 - mod-shift-right: swap the focused window with the right window
+- mod-n: minimize the current window
+- mod-shift-n: restore the last minimized window
 - mod-space: rotate through the available layout algorithms
 - mod-shift-space: reset the layouts on the current workspace to default
 - mod-t: toggle window into free/tiling mode
