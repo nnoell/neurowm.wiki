@@ -18,7 +18,7 @@ The reason why I decided to keep the **Region** and the **Window** separately is
 
 Finally, there is also a struct that keeps all stacks together (called **StackSet**), and it corresponds to the set of workspaces the window manager has.
 
-Here is an ascii representation of a Stack with N clients:
+Here is an ASCII representation of a Stack with N clients:
 
 
 	.------.
