@@ -49,8 +49,8 @@ Since the name of these functions have changed quite frequently in the newer ver
     void spawnN( Arg arg );
     void quitN();
     void reloadN();
-    void moveFocusN();
-    void swapCliN();
+    void moveFocusN( Arg arg );
+    void swapCliN( Arg arg );
     void killCliN();
     void changeLayoutN( Arg arg );
     void resetLayoutN();
@@ -60,11 +60,18 @@ Since the name of these functions have changed quite frequently in the newer ver
     void changeToPrevWorkspaceN();
     void changeToNextWorkspaceN();
     void changeToLastWorkspaceN();
-    void toggleFreeCliN( Arg arg );
+    void tileCliN();
     void freeCliN( Arg arg );
-    void toggleFullScreenN();
+    void toggleFreeCliN( Arg arg );
+    void normalCliN();
+    void fullScreenCliN();
+    void toggleFullScreenCliN();
     void toggleFreePtrCliN( Arg arg );
     void toggleFullScreenPtrCliN();
+    void freeMovePointerCliN();
+    void freeResizePointerCliN();
+    void movePointerCliN();
+    void resizePointerCliN();
     void toggleLayoutModN( Arg arg );
     void toggleLayoutN( Arg arg );
     void moveCliToWorkspaceN( Arg arg );
@@ -143,17 +150,29 @@ Notice that all functions return void and take one variable of type Arg as param
 
     static const Key key00[] = { { Mod4Mask|ShiftMask, XK_Tab, changeToLastWorkspaceN, {NULL} } };
 
+**tileCliN**: puts the client into tiled mode:
+
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_t, tileCliN, {NULL} } };
+
+**freeCliN**: puts the client into free mode. It has the same parameter as *toggleFreeCliN*:
+
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_t, freeCliN, {.ff = bigCenterFreeR} } };
+
 **toggleFreeCliN**: toggles the current client into free/tiled mode. Its parameter is a function pointer (field `.ff` of `Arg`) that will tell *neurowm* where to place the client when it is in free mode (see [[Rules]] for a list of available functions or [[Advanced]] for creating your own function):
 
     static const Key key00[] = { { Mod4Mask, XK_t, toggleFreeCliN, {.ff = defFreeR } } };
 
-**freeCliN**: same as *toggleFreeCliN* but if the client is in free mode it will not do anything:
+**normalCliN**: puts the client in normal mode (not full screen):
 
-    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_t, freeCliN, {.ff = bigCenterFreeR} } };
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_f, normalCliN, {NULL} } };
 
-**toggleFullScreenN**: toggles the current client into full-screen/normal:
+**fullScreenCliN**: puts the client into full screen mode:
 
-    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_f, toggleFullScreenN, {NULL} } };
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_f, fullScreenCliN, {NULL} } };
+
+**toggleFullScreenCliN**: toggles the current client into full-screen/normal mode:
+
+    static const Key key00[] = { { Mod4Mask|ShiftMask, XK_f, toggleFullScreenCliN, {NULL} } };
 
 **toggleFreePtrCliN**: same as *toggleFreeCliN* but for the window that is under the X pointer (useful if it is binded to the mouse):
 
