@@ -62,6 +62,7 @@ Let's see an example by creating **tile**, **mirr** and **grid** pointers:
         defCurrBorderColor,
         defPrevBorderColor,
         defFreeBorderColor,
+        defUrgtBorderColor,
         myBorderWidth,
         defBorderGap,
         myWorkspaceSet,
