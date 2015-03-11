@@ -1,12 +1,13 @@
-normBorderColor, currBorderColor, prevBorderColor and freeBorderColor
----------------------------------------------------------------------
+normBorderColor, currBorderColor, prevBorderColor, freeBorderColor and urgtBorderColor
+--------------------------------------------------------------------------------------
 
-The type of these 4 fields is a `cont char *`, which is a pointer to a char (aka string) and a valid value for it is a string with a color code in **hexadecimal format**. These 4 fields are used to set the border color of all the windows. In neurowm, a window can have 4 different border colors depending on the mode the window is. The 4 modes a window can be are the following:
+The type of these 5 fields is a `cont char *`, which is a pointer to a char (aka string) and a valid value for it is a string with a color code in **hexadecimal format**. These 4 fields are used to set the border color of all the windows. In neurowm, a window can have 5 different border colors depending on the mode the window is. The 5 modes a window can be are the following:
 
  - Current: a window is in this mode when it has focus. There can only be one focused window at a time as all input will be grabbed by it.
  - Previous: this is the mode for a window that has been previously focused. As in current mode, there can only be on previous window at a time.
  - Free: a window is considered free when it does not follow the tiling algorithm of the current layout. Several windows can be in this mode at the same time.
  - Normal: this mode is used for all windows that are not in current, previous or free mode. Also, several windows can be in this mode at the same time.
+ - Urgent: only used for all windows that receive an urgent hint.
 
 You can create a custom color by creating a string that holds your custom color code, like that:
 
@@ -18,10 +19,12 @@ However, since C language has macros, it is useless to create a pointer to char 
 
 Just to let you know, the default values for the 4 border colors are preprocessor directives as well, and they are defined in **neurowm/config.h** module:
 
-    #define defNormBorderColor  "#1c1c1c"
-    #define defCurrBorderColor  "#44aacc"
-    #define defPrevBorderColor  "#444444"
-    #define defFreeBorderColor  "#f7a16e"
+    #define defNormBorderColor "#1c1c1c"
+    #define defCurrBorderColor "#44aacc"
+    #define defPrevBorderColor "#444444"
+    #define defFreeBorderColor "#f7a16e"
+    #define defUrgtBorderColor "#66ff66"
+
 
 An example of a neurowm.c with a custom normBorderColor would be:
 
@@ -34,6 +37,7 @@ An example of a neurowm.c with a custom normBorderColor would be:
         defCurrBorderColor,
         defPrevBorderColor,
         defFreeBorderColor,
+        defUrgtBorderColor,
         defBorderWidth,
         defBorderGap,
         defWorkspaceSet,
@@ -81,6 +85,7 @@ Let's add a border width equal to 1 to our previous example:
         defCurrBorderColor,
         defPrevBorderColor,
         defFreeBorderColor,
+        defUrgtBorderColor,
         myBorderWidth,
         defBorderGap,
         defWorkspaceSet,
