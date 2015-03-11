@@ -137,6 +137,7 @@ Finally, in order to finish this section, here is the full example with what we 
         defCurrBorderColor,
         defPrevBorderColor,
         defFreeBorderColor,
+        defUrgtBorderColor,
         myBorderWidth,
         defBorderGap,
         myWorkspaceSet,
