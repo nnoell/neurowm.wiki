@@ -78,6 +78,7 @@ The 4 fields of the Workspace struct are used to configure a specific workspace.
         defCurrBorderColor,
         defPrevBorderColor,
         defFreeBorderColor,
+        defUrgtBorderColor,
         myBorderWidth,
         defBorderGap,
         myWorkspaceSet,
