@@ -82,4 +82,4 @@ We need to change at least one of these 13 default fields in order to change the
  - [[Panels]]: *dzenPanelSet*.
  - [[Keys]]: *keys*.
  - [[Buttons]]: *buttons*.
- - [[Start/End]]: *startUpHook* and *endUpHook*.\
+ - [[Start/End]]: *startUpHook* and *endUpHook*.
