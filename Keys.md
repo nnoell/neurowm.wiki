@@ -7,14 +7,14 @@ We will start by explaining how to create just a few key binding. Once we know t
     static const Key *myKeys[] = { key00, key01, key02, key03, NULL };
 
 
-Now we just need to define all *key??* pointers by creating pointers to `struct Key`. The definition of it lives within **neuro/general.h** and it looks like that:
+Now we just need to define all *key??* pointers by creating pointers to `struct Key`. The definition of it lives within **src/neuro/type.h** and it looks like that:
 
     typedef struct Key Key;
     struct Key {
-	    const unsigned int mod;
-	    const KeySym keySym;
-	    const GeneralF handler;
-	    const Arg arg;
+        const unsigned int mod;
+        const KeySym keySym;
+        const GenericFn handler;
+        const GenericAr arg;
     };
 
 
@@ -44,7 +44,7 @@ The other 3 keys are easier to understand: `key01` kills the current client beca
 
 Now, the big question: where is the list of all handler names? it is in the source code!
 
-Since the name of these functions have changed quite frequently in the newer versions, the best place to look for them is in **neuro/neurowm.h** file. The list I am going to use for the explanation might be outdated but at least it will help you to understand the basic idea, I will try to update this as soon as I make a change though.
+Since the name of these functions have changed quite frequently in the newer versions, the best place to look for them is in **src/neuro/neurowm.h** file. The list I am going to use for the explanation might be outdated but at least it will help you to understand the basic idea, I will try to update this as soon as I make a change though.
 
     void spawnN( Arg arg );
     void quitN();
@@ -80,7 +80,7 @@ Since the name of these functions have changed quite frequently in the newer ver
     void minimizeCliN();
     void restoreCliN();
 
-Notice that all functions return void and take one variable of type Arg as parameter, this is because they must match the signature GeneralF from the struct Key described before. Here is the description of each one of them:
+Notice that all functions return void and take one variable of type Arg as parameter, this is because they must match the signature GenericFn from the struct Key described before. Here is the description of each one of them:
 
 **spawnN**: launches an external application. It forks and run a `char**` command with `execvp` and the command must be NULL terminated. We must use `.com` field from `union Arg` to tell *neurowm* that the parameter is a `char**`, here is an example:
 
