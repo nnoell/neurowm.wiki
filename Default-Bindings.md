@@ -1,4 +1,4 @@
-The default keyboard bindings can be changed in neurowm (see Configuration). Listed here are the defaults key and shortcuts button if you use the default neurowm.c configuration.
+The default keyboard bindings can be changed in neurowm (see Configuration). Here are listed the defaults keys and shortcuts button if you use the default neurowm.c configuration.
 
 
 Keyboard
