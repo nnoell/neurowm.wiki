@@ -46,39 +46,39 @@ Now, the big question: where is the list of all handler names? it is in the sour
 
 Since the name of these functions have changed quite frequently in the newer versions, the best place to look for them is in **src/neuro/neurowm.h** file. The list I am going to use for the explanation might be outdated but at least it will help you to understand the basic idea, I will try to update this as soon as I make a change though.
 
-    void spawnN( Arg arg );
-    void quitN();
-    void reloadN();
-    void moveFocusN( Arg arg );
-    void swapCliN( Arg arg );
-    void killCliN();
-    void changeLayoutN( Arg arg );
-    void resetLayoutN();
-    void increaseMasterN();
-    void resizeMasterN( Arg arg );
-    void changeToWorkspaceN( Arg arg );
-    void changeToPrevWorkspaceN();
-    void changeToNextWorkspaceN();
-    void changeToLastWorkspaceN();
-    void tileCliN();
-    void freeCliN( Arg arg );
-    void toggleFreeCliN( Arg arg );
-    void normalCliN();
-    void fullScreenCliN();
-    void toggleFullScreenCliN();
-    void toggleFreePtrCliN( Arg arg );
-    void toggleFullScreenPtrCliN();
-    void freeMovePointerCliN();
-    void freeResizePointerCliN();
-    void movePointerCliN();
-    void resizePointerCliN();
-    void toggleLayoutModN( Arg arg );
-    void toggleLayoutN( Arg arg );
-    void moveCliToWorkspaceN( Arg arg );
-    void moveCliToWorkspaceAndFollowN( Arg arg );
-    void toggleNSPN( Arg arg );
+    void spawnN(Arg arg);
+    void quitN(Arg arg);
+    void reloadN(Arg arg);
+    void moveFocusN(Arg arg);
+    void swapCliN(Arg arg);
+    void killCliN(Arg arg);
+    void changeLayoutN(Arg arg);
+    void resetLayoutN(Arg arg);
+    void increaseMasterN(Arg arg);
+    void resizeMasterN(Arg arg);
+    void changeToWorkspaceN(Arg arg);
+    void changeToPrevWorkspaceN(Arg arg);
+    void changeToNextWorkspaceN(Arg arg);
+    void changeToLastWorkspaceN(Arg arg);
+    void tileCliN(Arg arg);
+    void freeCliN(Arg arg);
+    void toggleFreeCliN(Arg arg);
+    void normalCliN(Arg arg);
+    void fullScreenCliN(Arg arg);
+    void toggleFullScreenCliN(Arg arg);
+    void toggleFreePtrCliN(Arg arg);
+    void toggleFullScreenPtrCliN(Arg arg);
+    void freeMovePointerCliN(Arg arg);
+    void freeResizePointerCliN(Arg arg);
+    void movePointerCliN(Arg arg);
+    void resizePointerCliN(Arg arg);
+    void toggleLayoutModN(Arg arg);
+    void toggleLayoutN(Arg arg);
+    void moveCliToWorkspaceN(Arg arg);
+    void moveCliToWorkspaceAndFollowN(Arg arg);
+    void toggleNSPN(Arg arg);
     void minimizeCliN();
-    void restoreCliN();
+    void restoreCliN(Arg arg);
 
 Notice that all functions return void and take one variable of type Arg as parameter, this is because they must match the signature GenericFn from the struct Key described before. Here is the description of each one of them:
 
@@ -120,10 +120,10 @@ Notice that all functions return void and take one variable of type Arg as param
     static const Key key00[] = { { Mod4Mask|ShiftMask, XK_comma,  increaseMasterN, {.i =  1} } };
     static const Key key01[] = { { Mod4Mask|ShiftMask, XK_period, increaseMasterN, {.i = -1} } };
 
-**resizeMasterN**: increases (or reduces if the parameter is negative) the area of the master area. Its parameter must be an `int` (field `.i` of `Arg`) representing the number of steps to be increased or reduced:
+**resizeMasterN**: increases (or reduces if the parameter is negative) the area of the master area. Its parameter must be an `float` (field `.f` of `Arg`) representing the factor to be increased or reduced:
 
-    static const Key key00[] = { { Mod4Mask, XK_l, resizeMasterN, {.i =  1} } };
-    static const Key key01[] = { { Mod4Mask, XK_h, resizeMasterN, {.i = -1} } };
+    static const Key key00[] = { { Mod4Mask, XK_l, resizeMasterN, {.f =  1.0f} } };
+    static const Key key01[] = { { Mod4Mask, XK_h, resizeMasterN, {.f = -1.0f} } };
 
 **changeToWorkspaceN**: switches to a specific workspace. Its parameter must be an `int` (field `.i` of `Arg`) representing the index of the workspace to be switched.
 
