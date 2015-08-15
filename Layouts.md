@@ -45,9 +45,9 @@ Let's see an example by creating **tile**, **mirr** and **grid** pointers:
     #define myCustomColor "#ffffff"
     #define myBorderWidth 1
 
-    static const LayoutConf tile[] = { { "Tile",  tallArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, notModL,   True,        {defTallMasterNum, defTallMasterSize, defTallStepSize} } };
-    static const LayoutConf mirr[] = { { "Mirr",  tallArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, mirrModL,  True,        {defTallMasterNum, defTallMasterSize, defTallStepSize} } };
-    static const LayoutConf grid[] = { { "Grid",  gridArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, notModL,   True,        {noArrangeSettings}                  } };
+    static const LayoutConf tile[] = { { "Tile", tallArrL, allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, notModL,  True, {defTallMasterNum, defTallMasterSize, defTallStepSize, noArrangeSettings}   } };
+    static const LayoutConf mirr[] = { { "Mirr", tallArrL, allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, mirrModL, True, {defTallMasterNum, defTallMasterSize, defTallStepSize, noArrangeSettings}   } };
+    static const LayoutConf grid[] = { { "Grid", gridArrL, allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, notModL,  True, {noArrangeSettings, noArrangeSettings, noArrangeSettings, noArrangeSettings} } };
 
     static const LayoutConf *myLayoutSet[] = { tile, mirr, grid, NULL };
 
@@ -92,10 +92,10 @@ This is a **function pointer**. In this case, it is a function pointer that take
 
 *neurowm* has already 4 functions that match this signature, they are declared in **neuro/layout.h** and each one of them has a specific arrange algorithm:
 
-    Arrange *tallArrL( Arrange *a );
-    Arrange *gridArrL( Arrange *a );
-    Arrange *fullArrL( Arrange *a );
-    Arrange *floatArrL( Arrange *a );
+    Arrange *tallArrL(Arrange *a);
+    Arrange *gridArrL(Arrange *a);
+    Arrange *fullArrL(Arrange *a);
+    Arrange *floatArrL(Arrange *a);
 
 
 **tallArrL**: this is the common tiling algorithm, it keeps the master window to one side of the screen and stack the rest of them in the other side, like that:
@@ -189,7 +189,7 @@ As mentioned before, since mod operators on `struct Arrange` follow the 2 morphi
 
 Here is an example of a pointer to `struct LayoutConf` using the common tiling algorithm with `mirrModL` and `reflXModL`:
 
-    static const LayoutConf tileMirrorX[] = { { "TileMirrorX",  tallArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, mirrModL | reflXModL,   True,        {defTallMasterNum, defTallMasterSize, defTallStepSize} } };
+    static const LayoutConf tileMirrorX[] = { { "TileMirrorX",  tallArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, mirrModL | reflXModL, True, {defTallMasterNum, defTallMasterSize, defTallStepSize, noArrangeSettings} } };
 
 The output will be something like that:
 
@@ -212,7 +212,7 @@ The type of this field is an array of `GenericAr`. The size of the array is defi
  - The second one is the **size of the master area**, it must be a percentage value between `0.0f` and `1.0f`.
  - The last one is the **step size of the master area** when resizing it with `Mod-L` or `Mod-H`. It must also be a percentage value.
 
-In the previous example, the *tile* pointer structure has these parameters set to `{defTallMasterNum, defTallMasterSize, defTallStepSize}`. That means that the master area will be as big as half of the screen (`defTallMasterSize` macro is `{.f = 0.5f}` which means 50%), the master area will have 1 window (`defTallMasterNum` is `{.i = 0.1}`) and the step size is 3% (`defTallStepSize` is `{.f = 0.03f}`). We can change that and make *tarrArrL* to use 60% of the screen for the master area with 2 windows at the most on it (not 1 as before) by setting the parameters to `{{.i = 2}, {.f = 0.6f}, {.f = 0.03f}}`. The output will be:
+In the previous example, the *tile* pointer structure has these parameters set to `{defTallMasterNum, defTallMasterSize, defTallStepSize, noArrangeSettings}`. That means that the master area will be as big as half of the screen (`defTallMasterSize` macro is `{.f = 0.5f}` which means 50%), the master area will have 1 window (`defTallMasterNum` is `{.i = 0.1}`) and the step size is 3% (`defTallStepSize` is `{.f = 0.03f}`). We can change that and make *tarrArrL* to use 60% of the screen for the master area with 2 windows at the most on it (not 1 as before) by setting the parameters to `{{.i = 2}, {.f = 0.6f}, {.f = 0.03f}}`. The output will be:
 
     normal: notModL
     .-------------+-----.
