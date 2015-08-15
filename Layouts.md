@@ -23,7 +23,7 @@ Because **tile** (and all layouts defined there) is actually not a *layout*, it 
         const float region[ 4 ];
         const unsigned int mod;  // Can be: notModL | mirrModL | reflXModL | reflYModL
         const Bool followMouse;
-        const float as[ ARRSET_MAX ];
+        const GenericAr as[ ARRSET_MAX ];
     };
 
 
@@ -45,9 +45,9 @@ Let's see an example by creating **tile**, **mirr** and **grid** pointers:
     #define myCustomColor "#ffffff"
     #define myBorderWidth 1
 
-    static const LayoutConf tile[] = { { "Tile",  tallArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, notModL,   True,        {1.0f, 0.5f, 0.03f} } };
-    static const LayoutConf mirr[] = { { "Mirr",  tallArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, mirrModL,  True,        {1.0f, 0.5f, 0.03f} } };
-    static const LayoutConf grid[] = { { "Grid",  gridArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, notModL,   True,        {}                  } };
+    static const LayoutConf tile[] = { { "Tile",  tallArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, notModL,   True,        {defTallMasterNum, defTallMasterSize, defTallStepSize} } };
+    static const LayoutConf mirr[] = { { "Mirr",  tallArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, mirrModL,  True,        {defTallMasterNum, defTallMasterSize, defTallStepSize} } };
+    static const LayoutConf grid[] = { { "Grid",  gridArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, notModL,   True,        {noArrangeSettings}                  } };
 
     static const LayoutConf *myLayoutSet[] = { tile, mirr, grid, NULL };
 
@@ -189,7 +189,7 @@ As mentioned before, since mod operators on `struct Arrange` follow the 2 morphi
 
 Here is an example of a pointer to `struct LayoutConf` using the common tiling algorithm with `mirrModL` and `reflXModL`:
 
-    static const LayoutConf tileMirrorX[] = { { "TileMirrorX",  tallArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, mirrModL | reflXModL,   True,        {1.0f, 0.5f, 0.03f} } };
+    static const LayoutConf tileMirrorX[] = { { "TileMirrorX",  tallArrL,  allBorderColorC, smartBorderWidthC, alwaysBorderGapC, {0.0f, 0.0f, 1.0f, 1.0f}, mirrModL | reflXModL,   True,        {defTallMasterNum, defTallMasterSize, defTallStepSize} } };
 
 The output will be something like that:
 
@@ -206,13 +206,13 @@ See? basically we applied `reflXMod` to the *mirrored tallArrL arrange*.
 
 In *neurowm*, it is also possible to use an arrange algorithm with several **parameters** and change the behaviour of it. However, since C language does not allow function currying, we have to set the parameters with the **as field** of `struct LayoutConf`. 
 
-The type of this field is an array of `float`. The size of the array is defined by `ARRSET_MAX` macro (declared in **src/neuro/type.h**) and its value is 8. That means we can use 8 parameters at the most, which is a lot because, at the moment, there is no arrange algorithm that uses more than 8 parameters. Actually, there is just one arrange algorithm that is called with more than 0 parameters, this arrange algorithm is **tallArrL ** and it uses 3 parameters.
+The type of this field is an array of `GenericAr`. The size of the array is defined by `ARRSET_MAX` macro (declared in **src/neuro/type.h**) and its value is 4. That means we can use 4 parameters at the most, which is fine because, at the moment, there is no arrange algorithm that uses more than 4 parameters. Actually, there is just one arrange algorithm that is called with more than 0 parameters, this arrange algorithm is **tallArrL ** and it uses 3 parameters.
 
- - The first parameter is the **number of windows mapped in the master area**: 0, 1, 2, 3...
- - The second one is the **size of the master area**, it must be a percentage value between 0.0 and 1.0.
+ - The first parameter is the **number of windows mapped in the master area**: `0`, `1`, `2`, `3`...
+ - The second one is the **size of the master area**, it must be a percentage value between `0.0f` and `1.0f`.
  - The last one is the **step size of the master area** when resizing it with `Mod-L` or `Mod-H`. It must also be a percentage value.
 
-In the previous example, the *tile* pointer structure has these parameters set to `{1.0f, 0.5f, 0.03f}`. That means that the master area will be as big as half of the screen (0.5 is 50%), the master area will have 1 window and the step size is 3% (0.03). We can change that and make *tarrArrL* to use 60% of the screen for the master area with 2 windows at the most on it (not 1 as before) by setting the parameters to `{2.0f, 0.6f, 0.03f}`. The output will be:
+In the previous example, the *tile* pointer structure has these parameters set to `{defTallMasterNum, defTallMasterSize, defTallStepSize}`. That means that the master area will be as big as half of the screen (`defTallMasterSize` macro is `{.f = 0.5f}` which means 50%), the master area will have 1 window (`defTallMasterNum` is `{.i = 0.1}`) and the step size is 3% (`defTallStepSize` is `{.f = 0.03f}`). We can change that and make *tarrArrL* to use 60% of the screen for the master area with 2 windows at the most on it (not 1 as before) by setting the parameters to `{{.i = 2}, {.f = 0.6f}, {.f = 0.03f}}`. The output will be:
 
     normal: notModL
     .-------------+-----.
