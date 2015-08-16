@@ -91,7 +91,7 @@ The 4 fields of the Workspace struct are used to configure a specific workspace.
     }
 
     int main() {
-        return neurowm(&myWMConfig);
+        return runNeurowmN(&myWMConfig);
     }
 
 See? we have created our custom workspace set. It has 3 workspaces, the frist one is called "Term", the second one is called "Web" and the last one is called "Dev". We have also added a gap of 16 pixels at the top of the screen for the first and third workspace because we are planning to add a panel there. The second workspace does not have gaps.
