@@ -75,7 +75,7 @@ Let's see an example by creating **tile**, **mirr** and **grid** pointers:
     }
 
     int main() {
-        return neurowm(&myWMConfig);
+        return runNeurowmN(&myWMConfig);
     }
 
 We have added our array of pointers (called **myLayoutSet**) to our 3 `struct Workspace`. That means all workspaces will have the same set of layouts. As said before, you can create a different set of layouts for each workspace as *layouts* and *togLayouts* fields are at workspace level.
