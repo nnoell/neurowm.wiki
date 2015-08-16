@@ -65,7 +65,7 @@ We can see that all fields are also set to a default value. If you open **src/ne
     }
 
     int main() {
-        return neurowm(&myWMConfig);
+        return runNeurowmN(&myWMConfig);
     }
 
 
