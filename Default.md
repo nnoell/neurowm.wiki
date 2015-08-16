@@ -5,7 +5,7 @@ The default structure is called **defWMConfig** and lies within the **src/neuro/
     #include <neuro/neurowm.h>
 
     int main() {
-        return neurowm(&defWMConfig);
+        return runNeurowmN(&defWMConfig);
     }
 
 
