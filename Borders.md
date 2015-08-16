@@ -50,7 +50,7 @@ An example of a neurowm.c with a custom normBorderColor would be:
     }
 
     int main() {
-        return neurowm(&myWMConfig);
+        return runNeurowmN(&myWMConfig);
     }
 
 
@@ -98,5 +98,5 @@ Let's add a border width equal to 1 to our previous example:
     }
 
     int main() {
-        return neurowm(&myWMConfig);
+        return runNeurowmN(&myWMConfig);
     }
