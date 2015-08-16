@@ -151,6 +151,6 @@ Finally, in order to finish this section, here is the full example with what we 
     }
 
     int main() {
-        return neurowm(&myWMConfig);
+        return runNeurowmN(&myWMConfig);
     }
 
