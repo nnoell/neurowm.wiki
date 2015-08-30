@@ -2,4 +2,6 @@
 
 Welcome to the *neurowm* wiki!
 
-Here you can find help to configure, run and develop *neurowm*. **The wiki is not completed and updated yet** so, if you feel like helping, feel free to edit it. Also if you have any problem or you need further assistance, please let me know or open an issue.
+Here you can find help to configure, run and develop *neurowm*. **The wiki is not completed yet** so, if you feel like helping, feel free to edit it. Also, the wiki is not fully updated as several things have been changed in the latest versions, it has been outdated from `version 0.16`.
+
+Note that the window manager is still under heavy development and the configuration can change a lot from one version to another. Once `version 1.0 ` is released, the configuration file will not change.
